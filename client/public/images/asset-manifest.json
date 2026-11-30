@@ -1,0 +1,242 @@
+[
+  {
+    "path": "/images/products/washer_1.webp",
+    "localFile": "client\\public\\images\\products\\washer_1.webp",
+    "category": "products",
+    "title": "Samsung-style Front-Load Washing Machine",
+    "sizeBytes": 80344,
+    "source": "Unsplash (planetcare)",
+    "license": "Unsplash License (Free commercial & personal use)",
+    "sourceUrl": "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "path": "/images/products/washer_2.webp",
+    "localFile": "client\\public\\images\\products\\washer_2.webp",
+    "category": "products",
+    "title": "Washing Machine Drum & Control Detail",
+    "sizeBytes": 52536,
+    "source": "Unsplash (nathan_dumlao)",
+    "license": "Unsplash License",
+    "sourceUrl": "https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "path": "/images/products/dining_1.webp",
+    "localFile": "client\\public\\images\\products\\dining_1.webp",
+    "category": "products",
+    "title": "Modern Natural Beech Dining Table & Chairs",
+    "sizeBytes": 62746,
+    "source": "Unsplash (spacejoy)",
+    "license": "Unsplash License",
+    "sourceUrl": "https://images.unsplash.com/photo-1617806118233-18e1de247200?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "path": "/images/products/tv_1.webp",
+    "localFile": "client\\public\\images\\products\\tv_1.webp",
+    "category": "products",
+    "title": "Modern 4K Smart OLED Television",
+    "sizeBytes": 35560,
+    "source": "Unsplash (sven_brandsma)",
+    "license": "Unsplash License",
+    "sourceUrl": "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "path": "/images/products/tool_1.webp",
+    "localFile": "client\\public\\images\\products\\tool_1.webp",
+    "category": "products",
+    "title": "Professional Cordless Drill & Tool Set",
+    "sizeBytes": 138870,
+    "source": "Unsplash (barnimages)",
+    "license": "Unsplash License",
+    "sourceUrl": "https://images.unsplash.com/photo-1504148455328-c376907d081c?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "path": "/images/products/fridge_1.webp",
+    "localFile": "client\\public\\images\\products\\fridge_1.webp",
+    "category": "products",
+    "title": "Double-Door Stainless Steel Refrigerator",
+    "sizeBytes": 117154,
+    "source": "Unsplash (sanibell_bv)",
+    "license": "Unsplash License",
+    "sourceUrl": "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "path": "/images/products/ac_unit_1.webp",
+    "localFile": "client\\public\\images\\products\\ac_unit_1.webp",
+    "category": "products",
+    "title": "Sharp/Carrier Style Split Air Conditioner Unit",
+    "sizeBytes": 58778,
+    "source": "Unsplash (max_vakhtbovych)",
+    "license": "Unsplash License",
+    "sourceUrl": "https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "path": "/images/products/appliance_1.webp",
+    "localFile": "client\\public\\images\\products\\appliance_1.webp",
+    "category": "products",
+    "title": "Modern Kitchen Microwave & Espresso Appliance",
+    "sizeBytes": 69834,
+    "source": "Unsplash (curology)",
+    "license": "Unsplash License",
+    "sourceUrl": "https://images.unsplash.com/photo-1588854337236-6889d631faa8?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "path": "/images/services/plumbing.webp",
+    "localFile": "client/public/images/services/plumbing.webp",
+    "category": "services",
+    "title": "Plumbing & Leak Detection (Plumber fixing pipes under sink)",
+    "sizeBytes": 60970,
+    "source": "Unsplash (Timur Shakerzianov)",
+    "license": "Unsplash License (Free commercial & personal use)",
+    "sourceUrl": "https://images.unsplash.com/photo-1676210133055-eab6ef033ce3?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "path": "/images/services/electrical.webp",
+    "localFile": "client/public/images/services/electrical.webp",
+    "category": "services",
+    "title": "Electrical Repairs & Panel Wiring (Electrician inspecting residential breaker panel)",
+    "sizeBytes": 52420,
+    "source": "Unsplash (Clint Patterson)",
+    "license": "Unsplash License (Free commercial & personal use)",
+    "sourceUrl": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "path": "/images/services/ac_service.webp",
+    "localFile": "client/public/images/services/ac_service.webp",
+    "category": "services",
+    "title": "AC Service & Maintenance (HVAC technician servicing wall split AC unit)",
+    "sizeBytes": 57338,
+    "source": "Unsplash (Max Vakhtbovych)",
+    "license": "Unsplash License (Free commercial & personal use)",
+    "sourceUrl": "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "path": "/images/services/carpentry.webp",
+    "localFile": "client/public/images/services/carpentry.webp",
+    "category": "services",
+    "title": "Carpentry & Woodwork (Carpenter measuring & building wooden furniture)",
+    "sizeBytes": 36266,
+    "source": "Unsplash (Dominik Scythe)",
+    "license": "Unsplash License (Free commercial & personal use)",
+    "sourceUrl": "https://images.unsplash.com/photo-1566373924413-3efde9d6eb67?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "path": "/images/services/painting.webp",
+    "localFile": "client/public/images/services/painting.webp",
+    "category": "services",
+    "title": "Interior Painting & Finish (Painter applying paint with roller on interior wall)",
+    "sizeBytes": 99004,
+    "source": "Unsplash (Malte Wingen / henry_perks)",
+    "license": "Unsplash License (Free commercial & personal use)",
+    "sourceUrl": "https://images.unsplash.com/photo-1717281234297-3def5ae3eee1?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "path": "/images/services/cleaning.webp",
+    "localFile": "client/public/images/services/cleaning.webp",
+    "category": "services",
+    "title": "Deep Home Cleaning (Professional cleaner servicing residential apartment)",
+    "sizeBytes": 38994,
+    "source": "Unsplash (CDC)",
+    "license": "Unsplash License (Free commercial & personal use)",
+    "sourceUrl": "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "path": "/images/services/maintenance.webp",
+    "localFile": "client/public/images/services/maintenance.webp",
+    "category": "services",
+    "title": "General Handyman & Repairs (Technician performing household repair with power drill)",
+    "sizeBytes": 156168,
+    "source": "Unsplash (ThisisEngineering)",
+    "license": "Unsplash License (Free commercial & personal use)",
+    "sourceUrl": "https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "path": "/images/categories/plumbing.webp",
+    "localFile": "client/public/images/categories/plumbing.webp",
+    "category": "categories",
+    "title": "Plumbing & Leak Detection (Plumber fixing pipes under sink)",
+    "sizeBytes": 60970,
+    "source": "Unsplash (Timur Shakerzianov)",
+    "license": "Unsplash License (Free commercial & personal use)",
+    "sourceUrl": "https://images.unsplash.com/photo-1676210133055-eab6ef033ce3?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "path": "/images/categories/electrical.webp",
+    "localFile": "client/public/images/categories/electrical.webp",
+    "category": "categories",
+    "title": "Electrical Repairs & Panel Wiring (Electrician inspecting residential breaker panel)",
+    "sizeBytes": 52420,
+    "source": "Unsplash (Clint Patterson)",
+    "license": "Unsplash License (Free commercial & personal use)",
+    "sourceUrl": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "path": "/images/categories/ac.webp",
+    "localFile": "client/public/images/categories/ac.webp",
+    "category": "categories",
+    "title": "AC Service & Maintenance (HVAC technician servicing wall split AC unit)",
+    "sizeBytes": 57338,
+    "source": "Unsplash (Max Vakhtbovych)",
+    "license": "Unsplash License (Free commercial & personal use)",
+    "sourceUrl": "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "path": "/images/categories/carpentry.webp",
+    "localFile": "client/public/images/categories/carpentry.webp",
+    "category": "categories",
+    "title": "Carpentry & Woodwork (Carpenter measuring & building wooden furniture)",
+    "sizeBytes": 36266,
+    "source": "Unsplash (Dominik Scythe)",
+    "license": "Unsplash License (Free commercial & personal use)",
+    "sourceUrl": "https://images.unsplash.com/photo-1566373924413-3efde9d6eb67?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "path": "/images/categories/painting.webp",
+    "localFile": "client/public/images/categories/painting.webp",
+    "category": "categories",
+    "title": "Interior Painting & Finish (Painter applying paint with roller on interior wall)",
+    "sizeBytes": 99004,
+    "source": "Unsplash (Malte Wingen / henry_perks)",
+    "license": "Unsplash License (Free commercial & personal use)",
+    "sourceUrl": "https://images.unsplash.com/photo-1717281234297-3def5ae3eee1?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "path": "/images/categories/cleaning.webp",
+    "localFile": "client/public/images/categories/cleaning.webp",
+    "category": "categories",
+    "title": "Deep Home Cleaning (Professional cleaner servicing residential apartment)",
+    "sizeBytes": 38994,
+    "source": "Unsplash (CDC)",
+    "license": "Unsplash License (Free commercial & personal use)",
+    "sourceUrl": "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "path": "/images/categories/maintenance.webp",
+    "localFile": "client/public/images/categories/maintenance.webp",
+    "category": "categories",
+    "title": "General Handyman & Repairs (Technician performing household repair with power drill)",
+    "sizeBytes": 156168,
+    "source": "Unsplash (ThisisEngineering)",
+    "license": "Unsplash License (Free commercial & personal use)",
+    "sourceUrl": "https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "path": "/images/services/appliance_repair.webp",
+    "localFile": "client/public/images/services/appliance_repair.webp",
+    "category": "services",
+    "title": "Home Appliance Repair (Technician servicing washing machine / refrigerator mechanics)",
+    "sizeBytes": 62480,
+    "source": "Unsplash (ThisisEngineering)",
+    "license": "Unsplash License (Free commercial & personal use)",
+    "sourceUrl": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "path": "/images/categories/appliance_repair.webp",
+    "localFile": "client/public/images/categories/appliance_repair.webp",
+    "category": "categories",
+    "title": "Home Appliance Repair (Technician servicing washing machine / refrigerator mechanics)",
+    "sizeBytes": 62480,
+    "source": "Unsplash (ThisisEngineering)",
+    "license": "Unsplash License (Free commercial & personal use)",
+    "sourceUrl": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=800&auto=format&fit=crop&q=80"
+  }
+]

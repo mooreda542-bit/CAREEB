@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useDirection } from '../../context/DirectionContext';
 import { ThemeToggle } from '../ui/ThemeToggle';
+import { clearAuthUser } from '../../data/mockData';
 import {
   Menu,
   Search,
@@ -321,6 +322,7 @@ export function DashboardTopbar({
               <div className="pt-1 border-t border-gray-100">
                 <button
                   onClick={() => {
+                    clearAuthUser();
                     onNavigateSite && onNavigateSite('home');
                     setProfileOpen(false);
                   }}

@@ -15,7 +15,9 @@ import { Input } from '../components/ui/Input';
 import { Select } from '../components/ui/Select';
 import { Card, CardFooter } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
-import { HeroScene3D } from '../components/3d/HeroScene3D';
+import { AppImage } from '../components/ui/AppImage';
+import { ServiceCategoryCard } from '../components/services/ServiceCategoryCard';
+import { SERVICE_CATEGORIES } from '../data/mockData';
 import {
   Search,
   MapPin,
@@ -152,6 +154,7 @@ export function HomePage({ onNavigate }) {
       id: 'prod-1',
       title: language === 'ar' ? 'غسالة سامسونج إيكوبابل ٨ كجم بحالة ممتازة' : 'Samsung EcoBubble 8kg Washing Machine',
       category: language === 'ar' ? 'أجهزة منزلية' : 'Appliances',
+      image: '/images/products/washer_1.webp',
       price: '٧,٤٠٠',
       originalPrice: '١١,٥٠٠',
       location: language === 'ar' ? 'المعادي، القاهرة' : 'Maadi, Cairo',
@@ -162,6 +165,7 @@ export function HomePage({ onNavigate }) {
       id: 'prod-2',
       title: language === 'ar' ? 'طقم سفرة مودرن خشب زان ٦ كراسي' : 'Modern Beech Dining Set with 6 Chairs',
       category: language === 'ar' ? 'أثاث منزلي' : 'Furniture',
+      image: '/images/products/dining_1.webp',
       price: '٩,٢٠٠',
       originalPrice: '١٥,٠٠٠',
       location: language === 'ar' ? 'التجمع الخامس' : '5th Settlement',
@@ -172,6 +176,7 @@ export function HomePage({ onNavigate }) {
       id: 'prod-3',
       title: language === 'ar' ? 'شاشة إل جي ٥٥ بوصة 4K Smart OLED' : 'LG 55" 4K Smart OLED TV',
       category: language === 'ar' ? 'إلكترونيات' : 'Electronics',
+      image: '/images/products/tv_1.webp',
       price: '١٣,٥٠٠',
       originalPrice: '٢١,٠٠٠',
       location: language === 'ar' ? 'الشيخ زايد' : 'Sheikh Zayed',
@@ -182,6 +187,7 @@ export function HomePage({ onNavigate }) {
       id: 'prod-4',
       title: language === 'ar' ? 'طقم عدد وأدوات احترافي بوش ألماني' : 'Bosch Professional Cordless Tool Set',
       category: language === 'ar' ? 'عدد وأدوات' : 'Tools',
+      image: '/images/products/tool_1.webp',
       price: '٣,٢٠٠',
       originalPrice: '٥,٤٠٠',
       location: language === 'ar' ? 'مدينة نصر' : 'Nasr City',
@@ -192,164 +198,153 @@ export function HomePage({ onNavigate }) {
 
   return (
     <div ref={revealRef} className="w-full">
-      {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-white via-brand-bg/60 to-brand-bg pt-8 pb-16 lg:py-20 border-b border-brand-border">
+      {/* 1. HERO SECTION (Simple, Clean, Search-Focused) */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-brand-surface/40 via-brand-bg/60 to-brand-bg pt-10 pb-12 md:py-16 lg:py-20 border-b border-brand-border">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            {/* Left/Start Column: Headlines & Search Form */}
-            <div className="lg:col-span-7 space-y-6 animate-fade-in-up">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-blue-light border border-blue-200">
-                <span className="w-2 h-2 rounded-full bg-brand-blue animate-pulse" />
-                <span className="text-xs font-semibold text-brand-blue">
-                  {language === 'ar' ? 'المنصة الرقمية المتكاملة لبيتك في مصر' : 'Egypt’s Integrated Home Marketplace'}
-                </span>
-              </div>
-
-              <HeroTitle className="text-brand-navy">
-                {language === 'ar' ? (
-                  <>
-                    كل احتياجات بيتك <br />
-                    <span className="text-brand-blue relative">
-                      أقرب ليك
-                      <svg className="absolute -bottom-2 start-0 w-full h-3 text-brand-green/30 -z-10" viewBox="0 0 100 20" preserveAspectRatio="none">
-                        <path d="M0 15 Q50 0 100 15" stroke="currentColor" strokeWidth="6" fill="none" />
-                      </svg>
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    Everything Your Home Needs, <br />
-                    <span className="text-brand-blue">Much Closer.</span>
-                  </>
-                )}
-              </HeroTitle>
-
-              <BodyText size="lg" className="max-w-xl text-brand-text-secondary">
-                {t('brand.subtagline')}
-              </BodyText>
-
-              {/* Unified Search & Location Bar */}
-              <div className="p-2 sm:p-2.5 rounded-2xl bg-white border border-brand-border shadow-qareeb-dropdown max-w-2xl">
-                <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                  {/* Service Search Input */}
-                  <div className="sm:col-span-6 relative flex items-center">
-                    <Search className="w-5 h-5 absolute start-3 text-brand-text-muted pointer-events-none" />
-                    <input
-                      type="text"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder={
-                        language === 'ar'
-                          ? 'ابحث عن خدمة (سباكة، تكييف) أو منتج...'
-                          : 'Search service or product...'
-                      }
-                      className="w-full ps-10 pe-3 py-3 text-sm text-brand-text-main placeholder:text-brand-text-muted bg-transparent focus:outline-none"
-                    />
-                  </div>
-
-                  {/* Location Selector */}
-                  <div className="sm:col-span-6 border-t sm:border-t-0 sm:border-s border-brand-border ps-0 sm:ps-2 flex items-center">
-                    <MapPin className="w-5 h-5 text-brand-blue shrink-0 ms-2" />
-                    <select
-                      value={selectedLocation}
-                      onChange={(e) => setSelectedLocation(e.target.value)}
-                      className="w-full bg-transparent py-3 text-sm text-brand-text-main focus:outline-none cursor-pointer"
-                    >
-                      {locations.map((loc) => (
-                        <option key={loc.value} value={loc.value}>
-                          {loc.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div className="mt-2.5 pt-2.5 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-                  <div className="flex items-center gap-2 text-xs text-brand-text-secondary">
-                    <span className="font-semibold text-brand-navy">
-                      {language === 'ar' ? 'الأكثر طلباً:' : 'Trending:'}
-                    </span>
-                    <button
-                      onClick={() => setSearchQuery('تكييف')}
-                      className="px-2 py-0.5 rounded bg-gray-100 hover:bg-gray-200 transition-colors"
-                    >
-                      {t('categories.ac')}
-                    </button>
-                    <button
-                      onClick={() => setSearchQuery('سباكة')}
-                      className="px-2 py-0.5 rounded bg-gray-100 hover:bg-gray-200 transition-colors"
-                    >
-                      {t('categories.plumbing')}
-                    </button>
-                    <button
-                      onClick={() => setSearchQuery('أثاث')}
-                      className="px-2 py-0.5 rounded bg-gray-100 hover:bg-gray-200 transition-colors"
-                    >
-                      {t('categories.furniture')}
-                    </button>
-                  </div>
-
-                  <div className="flex items-center gap-2 w-full sm:w-auto">
-                    <Button
-                      variant="primary"
-                      size="md"
-                      className="w-full sm:w-auto"
-                      endIcon={ArrowIcon}
-                      onClick={() => onNavigate && onNavigate('services')}
-                    >
-                      {t('actions.search')}
-                    </Button>
-                  </div>
-                </div>
-              </div>
-
-              {/* Hero Fast CTAs & Highlights */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <Button
-                  variant="navy"
-                  size="md"
-                  startIcon={Wrench}
-                  onClick={() => onNavigate && onNavigate('services')}
-                >
-                  {language === 'ar' ? 'اطلب خدمة منزلية' : 'Request Home Service'}
-                </Button>
-                <Button
-                  variant="outline"
-                  size="md"
-                  startIcon={ShoppingBag}
-                  onClick={() => onNavigate && onNavigate('marketplace')}
-                >
-                  {language === 'ar' ? 'تصفح سوق المستعمل' : 'Browse Second-Hand'}
-                </Button>
-              </div>
-
-              {/* Trust Indicators */}
-              <div className="grid grid-cols-3 gap-4 pt-4 border-t border-brand-border/60 max-w-lg">
-                <div>
-                  <p className="text-xl font-bold text-brand-navy">+١٥,٠٠٠</p>
-                  <SubtleText>{language === 'ar' ? 'خدمة منجزة' : 'Jobs Completed'}</SubtleText>
-                </div>
-                <div>
-                  <p className="text-xl font-bold text-brand-blue">١٠٠٪</p>
-                  <SubtleText>{language === 'ar' ? 'فنيون معتمدون' : 'Vetted Pros'}</SubtleText>
-                </div>
-                <div>
-                  <p className="text-xl font-bold text-brand-green">٤.٩ / ٥</p>
-                  <SubtleText>{language === 'ar' ? 'تقييم رضا العملاء' : 'Client Rating'}</SubtleText>
-                </div>
-              </div>
+          <div className="max-w-4xl mx-auto text-center space-y-6 sm:space-y-8 animate-fade-in-up">
+            {/* Top Micro-Pill */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-blue-light border border-blue-200">
+              <span className="w-2 h-2 rounded-full bg-brand-blue animate-pulse" />
+              <span className="text-xs font-semibold text-brand-blue">
+                {language === 'ar' ? 'المنصة الرقمية المتكاملة لبيتك في مصر' : 'Egypt’s Integrated Home Marketplace'}
+              </span>
             </div>
 
-            {/* Right/End Column: 3D HERO CANVAS */}
-            <div className="lg:col-span-5 flex items-center justify-center relative">
-              <div className="w-full h-full min-h-[380px] lg:min-h-[480px] relative rounded-3xl bg-gradient-to-tr from-white/80 to-blue-50/50 border border-brand-border shadow-qareeb-card overflow-hidden">
-                <HeroScene3D />
-                {/* Floating Micro-Badge */}
-                <div className="absolute bottom-4 start-4 bg-white/90 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-brand-border text-xs font-semibold text-brand-navy shadow-sm flex items-center gap-1.5 pointer-events-none">
-                  <span className="w-2 h-2 rounded-full bg-brand-green animate-ping" />
-                  <span>{language === 'ar' ? 'فنيون متصلون بالقرب منك الآن' : 'Pros active near you now'}</span>
+            {/* Main Headline */}
+            <HeroTitle className="text-brand-navy max-w-3xl mx-auto leading-tight">
+              {language === 'ar' ? (
+                <>
+                  كل احتياجات بيتك <br className="hidden sm:inline" />
+                  <span className="text-brand-blue relative inline-block">
+                    أقرب ليك
+                    <svg className="absolute -bottom-2 start-0 w-full h-3 text-brand-green/30 -z-10" viewBox="0 0 100 20" preserveAspectRatio="none">
+                      <path d="M0 15 Q50 0 100 15" stroke="currentColor" strokeWidth="6" fill="none" />
+                    </svg>
+                  </span>
+                </>
+              ) : (
+                <>
+                  Everything Your Home Needs, <br className="hidden sm:inline" />
+                  <span className="text-brand-blue">Much Closer.</span>
+                </>
+              )}
+            </HeroTitle>
+
+            {/* Supporting Description */}
+            <BodyText size="lg" className="max-w-2xl mx-auto text-brand-text-secondary">
+              {t('brand.subtagline')}
+            </BodyText>
+
+            {/* RESTORED PRIMARY SEARCH BAR (CENTRAL VISUAL FOCUS WITH "كل احتياجاتك") */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (onNavigate) onNavigate('services');
+              }}
+              className="p-2.5 sm:p-3 rounded-2xl bg-brand-surface border border-brand-border shadow-qareeb-dropdown max-w-3xl mx-auto text-start"
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                {/* Search Input Featuring "كل احتياجاتك" */}
+                <div className="sm:col-span-7 relative flex items-center">
+                  <Search className="w-5 h-5 absolute start-3.5 text-brand-text-muted pointer-events-none" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder={
+                      language === 'ar'
+                        ? 'كل احتياجاتك... ابحث عن خدمة صيانة أو منتج'
+                        : 'Everything you need... Search service or product'
+                    }
+                    className="w-full ps-11 pe-3 py-3 sm:py-3.5 text-sm sm:text-base text-brand-text-main placeholder:text-brand-text-muted bg-transparent focus:outline-none"
+                  />
+                </div>
+
+                {/* Location Selector */}
+                <div className="sm:col-span-5 border-t sm:border-t-0 sm:border-s border-brand-border ps-0 sm:ps-2 flex items-center">
+                  <MapPin className="w-5 h-5 text-brand-blue shrink-0 ms-2" />
+                  <select
+                    value={selectedLocation}
+                    onChange={(e) => setSelectedLocation(e.target.value)}
+                    className="w-full bg-transparent py-3 sm:py-3.5 text-sm text-brand-text-main focus:outline-none cursor-pointer"
+                  >
+                    {locations.map((loc) => (
+                      <option key={loc.value} value={loc.value} className="bg-brand-surface text-brand-text-main">
+                        {loc.label}
+                      </option>
+                    ))}
+                  </select>
                 </div>
               </div>
+
+              {/* Bottom Row Inside Search Bar: Trending Chips & Search Action */}
+              <div className="mt-2.5 pt-2.5 border-t border-brand-border flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs text-brand-text-secondary">
+                  <span className="font-semibold text-brand-navy">
+                    {language === 'ar' ? 'الأكثر طلباً:' : 'Trending:'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery(language === 'ar' ? 'تكييف' : 'AC')}
+                    className="px-2 py-0.5 rounded-lg bg-brand-bg hover:bg-brand-blue-light hover:text-brand-blue border border-brand-border transition-colors text-[11px]"
+                  >
+                    {t('categories.ac')}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery(language === 'ar' ? 'سباكة' : 'Plumbing')}
+                    className="px-2 py-0.5 rounded-lg bg-brand-bg hover:bg-brand-blue-light hover:text-brand-blue border border-brand-border transition-colors text-[11px]"
+                  >
+                    {t('categories.plumbing')}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery(language === 'ar' ? 'كهرباء' : 'Electrical')}
+                    className="px-2 py-0.5 rounded-lg bg-brand-bg hover:bg-brand-blue-light hover:text-brand-blue border border-brand-border transition-colors text-[11px]"
+                  >
+                    {t('categories.electrical')}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery(language === 'ar' ? 'أثاث' : 'Furniture')}
+                    className="px-2 py-0.5 rounded-lg bg-brand-bg hover:bg-brand-blue-light hover:text-brand-blue border border-brand-border transition-colors text-[11px]"
+                  >
+                    {t('categories.furniture')}
+                  </button>
+                </div>
+
+                <div className="flex items-center gap-2 w-full sm:w-auto">
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    size="md"
+                    className="w-full sm:w-auto px-6 py-2.5"
+                    endIcon={ArrowIcon}
+                  >
+                    {t('actions.search')}
+                  </Button>
+                </div>
+              </div>
+            </form>
+
+            {/* Fast CTAs & Highlights */}
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-1">
+              <Button
+                variant="navy"
+                size="md"
+                startIcon={Wrench}
+                onClick={() => onNavigate && onNavigate('services')}
+              >
+                {language === 'ar' ? 'اطلب خدمة منزلية' : 'Request Home Service'}
+              </Button>
+              <Button
+                variant="outline"
+                size="md"
+                startIcon={ShoppingBag}
+                onClick={() => onNavigate && onNavigate('marketplace')}
+              >
+                {language === 'ar' ? 'تصفح سوق المستعمل' : 'Browse Second-Hand'}
+              </Button>
             </div>
           </div>
         </Container>
@@ -376,58 +371,26 @@ export function HomePage({ onNavigate }) {
               variant="outline"
               size="sm"
               endIcon={ArrowIcon}
-              onClick={() => onNavigate && onNavigate('services')}
+              onClick={() => onNavigate && onNavigate('services', { category: 'all' })}
             >
               {language === 'ar' ? 'جميع الخدمات (+١٤)' : 'All Services (+14)'}
             </Button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {popularServices.map((svc) => {
-              const Icon = svc.icon;
-              return (
-                <Card
-                  key={svc.id}
-                  hover
-                  className="flex flex-col justify-between group"
-                  onClick={() => onNavigate && onNavigate('services')}
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <div className="w-12 h-12 rounded-xl bg-brand-blue-light text-brand-blue flex items-center justify-center group-hover:bg-brand-blue group-hover:text-white transition-colors duration-200">
-                        <Icon className="w-6 h-6" />
-                      </div>
-                      <Badge variant="neutral" size="sm">
-                        {svc.prosCount} {language === 'ar' ? 'فني متاح' : 'pros available'}
-                      </Badge>
-                    </div>
-
-                    <CardTitle className="group-hover:text-brand-blue transition-colors">
-                      {svc.title}
-                    </CardTitle>
-                    <BodyText size="sm">
-                      {svc.desc}
-                    </BodyText>
-                  </div>
-
-                  <CardFooter className="pt-4">
-                    <div>
-                      <SubtleText>{language === 'ar' ? 'متوسط السعر' : 'Est. Price'}</SubtleText>
-                      <p className="font-bold text-brand-navy text-supporting">{svc.price}</p>
-                    </div>
-                    <Button variant="secondary" size="sm" endIcon={ArrowIcon}>
-                      {t('actions.createRequest')}
-                    </Button>
-                  </CardFooter>
-                </Card>
-              );
-            })}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {SERVICE_CATEGORIES.map((cat) => (
+              <ServiceCategoryCard
+                key={cat.id}
+                category={cat}
+                onClick={() => onNavigate && onNavigate('services', { category: cat.id })}
+              />
+            ))}
           </div>
         </Container>
       </Section>
 
       {/* 3. HOW QAREEB WORKS */}
-      <Section spacing="lg" bg="bg" className="reveal-init">
+      <Section id="how-it-works" spacing="lg" bg="bg" className="reveal-init">
         <Container>
           <div className="text-center max-w-2xl mx-auto mb-14">
             <Badge variant="primary" size="sm" className="mb-2">

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useDirection } from '../../context/DirectionContext';
 import { SERVICE_CATEGORIES, MOCK_PROFESSIONALS } from '../../data/mockData';
 import { ProfessionalProfileModal } from './ProfessionalProfileModal';
@@ -16,6 +16,8 @@ import { Input } from '../../components/ui/Input';
 import { Select } from '../../components/ui/Select';
 import { Card, CardFooter } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
+import { AppImage } from '../../components/ui/AppImage';
+import { ServiceCategoryCard } from '../../components/services/ServiceCategoryCard';
 import {
   Wrench,
   Zap,
@@ -37,14 +39,20 @@ import {
   Filter,
 } from 'lucide-react';
 
-export function ServicesDirectoryPage({ onNavigate, onRequestService, onSelectPro }) {
+export function ServicesDirectoryPage({ initialCategory = 'all', onNavigate, onRequestService, onSelectPro }) {
   const { language, t, isRTL } = useDirection();
   const ArrowIcon = isRTL ? ArrowLeft : ArrowRight;
 
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory || 'all');
   const [selectedLocation, setSelectedLocation] = useState('all');
   const [activeProForModal, setActiveProForModal] = useState(null);
+
+  useEffect(() => {
+    if (initialCategory) {
+      setSelectedCategory(initialCategory);
+    }
+  }, [initialCategory]);
 
   const iconsMap = {
     plumbing: Wrench,
@@ -53,6 +61,7 @@ export function ServicesDirectoryPage({ onNavigate, onRequestService, onSelectPr
     carpentry: Hammer,
     painting: Paintbrush,
     cleaning: Sparkles,
+    appliance_repair: Wrench,
     maintenance: Settings,
   };
 
@@ -203,41 +212,94 @@ export function ServicesDirectoryPage({ onNavigate, onRequestService, onSelectPr
 
       {/* Category Spotlight / Details Banner (if a category is active) */}
       {activeCategoryMeta && (
-        <Section spacing="sm" className="bg-brand-blue-light/30 border-b border-blue-100">
+        <Section spacing="sm" className="bg-brand-blue-light/20 dark:bg-slate-900 border-b border-brand-border">
           <Container>
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <h3 className="text-lg font-bold text-brand-navy">
-                    {language === 'ar' ? activeCategoryMeta.nameAr : activeCategoryMeta.nameEn}
-                  </h3>
-                  <Badge variant="primary" size="sm">
+            <div className="flex flex-col md:flex-row items-center gap-6 p-4 sm:p-6 rounded-2xl bg-white dark:bg-brand-surface border border-brand-border shadow-sm">
+              {/* Category Action Photograph */}
+              <div className="w-full md:w-64 h-44 rounded-xl overflow-hidden shrink-0 relative bg-slate-100 dark:bg-slate-800">
+                <AppImage
+                  src={activeCategoryMeta.image}
+                  alt={language === 'ar' ? activeCategoryMeta.nameAr : activeCategoryMeta.nameEn}
+                  fit="cover"
+                  className="w-full h-full object-cover"
+                  fallbackIcon={Wrench}
+                />
+                <div className="absolute top-2.5 start-2.5 z-10">
+                  <Badge variant="navy" size="sm">
                     {language === 'ar' ? `يبدأ من ${activeCategoryMeta.priceFrom} ج.م` : `From ${activeCategoryMeta.priceFrom} EGP`}
                   </Badge>
                 </div>
-                <p className="text-xs text-brand-text-secondary max-w-2xl">
+              </div>
+
+              {/* Category Details */}
+              <div className="flex-1 space-y-2 text-start">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <h3 className="text-xl font-bold text-brand-navy dark:text-brand-text-main">
+                    {language === 'ar' ? activeCategoryMeta.nameAr : activeCategoryMeta.nameEn}
+                  </h3>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setSelectedCategory('all')}
+                  >
+                    {language === 'ar' ? 'عرض جميع الأقسام' : 'View All Categories'}
+                  </Button>
+                </div>
+                <p className="text-sm text-brand-text-secondary leading-relaxed">
                   {language === 'ar' ? activeCategoryMeta.descAr : activeCategoryMeta.descEn}
                 </p>
-                <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-brand-text-secondary">
-                  <span className="font-semibold text-brand-navy">
+                <div className="flex flex-wrap items-center gap-2 pt-2 text-xs text-brand-text-secondary">
+                  <span className="font-semibold text-brand-navy dark:text-brand-text-main">
                     {language === 'ar' ? 'الخدمات الشائعة:' : 'Common Jobs:'}
                   </span>
                   {activeCategoryMeta.popularServices.map((job) => (
-                    <span key={job} className="bg-white px-2 py-0.5 rounded border border-blue-200">
+                    <span key={job} className="bg-brand-bg dark:bg-slate-800 px-2.5 py-1 rounded-lg border border-brand-border font-medium">
                       {job}
                     </span>
                   ))}
                 </div>
               </div>
 
-              <Button
-                variant="primary"
-                size="md"
-                endIcon={ArrowIcon}
-                onClick={() => onRequestService && onRequestService(activeCategoryMeta.id)}
-              >
-                {language === 'ar' ? 'طلب عرض سعر لهذا القسم' : 'Request Quote for Category'}
-              </Button>
+              {/* Action Button */}
+              <div className="shrink-0 w-full md:w-auto">
+                <Button
+                  variant="primary"
+                  size="md"
+                  className="w-full md:w-auto"
+                  endIcon={ArrowIcon}
+                  onClick={() => onRequestService && onRequestService(activeCategoryMeta.id)}
+                >
+                  {language === 'ar' ? 'طلب عرض سعر لهذا القسم' : 'Request Quote for Category'}
+                </Button>
+              </div>
+            </div>
+          </Container>
+        </Section>
+      )}
+
+      {/* Visual Service Categories Grid (When exploring all categories) */}
+      {selectedCategory === 'all' && !searchQuery.trim() && (
+        <Section spacing="sm" className="bg-white dark:bg-brand-surface border-b border-brand-border">
+          <Container>
+            <div className="mb-6">
+              <h3 className="font-bold text-lg text-brand-navy dark:text-brand-text-main">
+                {language === 'ar' ? 'تصفح أقسام الصيانة والخدمات' : 'Explore Service Categories'}
+              </h3>
+              <p className="text-xs text-brand-text-secondary mt-0.5">
+                {language === 'ar'
+                  ? 'اختر الخدمة المطلوبة لمشاهدة الفنيين المعتمدين وأسعار الصيانة المبدئية'
+                  : 'Select a category to view verified technicians and initial pricing'}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {SERVICE_CATEGORIES.map((cat) => (
+                <ServiceCategoryCard
+                  key={cat.id}
+                  category={cat}
+                  onClick={() => setSelectedCategory(cat.id)}
+                />
+              ))}
             </div>
           </Container>
         </Section>

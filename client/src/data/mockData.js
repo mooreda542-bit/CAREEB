@@ -9,6 +9,7 @@ export const SERVICE_CATEGORIES = [
     nameAr: 'سباكة وكشف تسريبات',
     nameEn: 'Plumbing & Leak Detection',
     icon: 'Wrench',
+    image: '/images/categories/plumbing.webp',
     descAr: 'كشف تسريبات بأحدث الأجهزة، صيانة خلاطات ومضخات، وتأسيس شبكات الصرف.',
     descEn: 'Non-destructive leak detection, faucet/pump repairs, and piping.',
     priceFrom: 150,
@@ -22,6 +23,7 @@ export const SERVICE_CATEGORIES = [
     nameAr: 'كهرباء وتأسيس وصيانة',
     nameEn: 'Electrical Repairs & Wiring',
     icon: 'Zap',
+    image: '/images/categories/electrical.webp',
     descAr: 'معالجة قفلات الكهرباء، صيانة لوحات المفاتيح، وتركيب النجف والسبوتات.',
     descEn: 'Circuit breaker repairs, short circuit fixes, and light fixture installations.',
     priceFrom: 120,
@@ -35,6 +37,7 @@ export const SERVICE_CATEGORIES = [
     nameAr: 'تكييف وتبريد',
     nameEn: 'AC Service & Maintenance',
     icon: 'Wind',
+    image: '/images/categories/ac.webp',
     descAr: 'شحن فريون أصلي، تنظيف عميق للوحدات الداخلية والخارجية، وفك وتركيب.',
     descEn: 'Original freon recharge, deep indoor/outdoor coil wash, relocation.',
     priceFrom: 250,
@@ -48,6 +51,7 @@ export const SERVICE_CATEGORIES = [
     nameAr: 'نجارة وأثاث',
     nameEn: 'Carpentry & Furniture',
     icon: 'Hammer',
+    image: '/images/categories/carpentry.webp',
     descAr: 'تركيب وفك غرف النوم والمطابخ، إصلاح الأبواب والكوالين، وتفصيل أرفف.',
     descEn: 'Furniture and kitchen assembly, door/lock fixes, and bespoke shelving.',
     priceFrom: 150,
@@ -61,6 +65,7 @@ export const SERVICE_CATEGORIES = [
     nameAr: 'نقاشة ودهانات',
     nameEn: 'Interior Painting & Finish',
     icon: 'Paintbrush',
+    image: '/images/categories/painting.webp',
     descAr: 'دهانات غرف وشقق كاملة، معالجة الرطوبة والتقشير، وديكورات حديثة.',
     descEn: 'Room and apartment painting, humidity damp repair, and modern wall finishes.',
     priceFrom: 500,
@@ -74,6 +79,7 @@ export const SERVICE_CATEGORIES = [
     nameAr: 'تنظيف منزلي عميق',
     nameEn: 'Deep Home Cleaning',
     icon: 'Sparkles',
+    image: '/images/categories/cleaning.webp',
     descAr: 'تنظيف شقق بعد التشطيب، غسيل أنتريهات وسجاد بالبخار، وتعقيم.',
     descEn: 'Post-construction apartment cleanups, steam sofa/carpet sanitization.',
     priceFrom: 350,
@@ -83,10 +89,25 @@ export const SERVICE_CATEGORIES = [
     prosCount: 45,
   },
   {
+    id: 'appliance_repair',
+    nameAr: 'صيانة أجهزة منزلية',
+    nameEn: 'Appliance Repair & Diagnostics',
+    icon: 'Wrench',
+    image: '/images/categories/appliance_repair.webp',
+    descAr: 'صيانة غسالات، ثلاجات، بوتاجازات، وميكروويف بقطع غيار أصلية وضمان معتمد.',
+    descEn: 'Washing machine, refrigerator, oven, and microwave repairs with authentic spare parts.',
+    priceFrom: 180,
+    priceUnitAr: 'ج.م',
+    priceUnitEn: 'EGP',
+    popularServices: ['صيانة غسالات أوتوماتيك', 'شحن وإصلاح ثلاجات', 'صيانة بوتاجاز وأفران', 'إصلاح ميكروويف وسخانات'],
+    prosCount: 52,
+  },
+  {
     id: 'maintenance',
     nameAr: 'صيانة عامة وتركيبات',
     nameEn: 'General Handyman & Repairs',
     icon: 'Settings',
+    image: '/images/categories/maintenance.webp',
     descAr: 'تركيب شاشات وستائر، صيانة سخانات، وتصليحات منزلية متعددة.',
     descEn: 'TV mounting, curtain rods, water heater fixes, and multi-trade handyman work.',
     priceFrom: 100,
@@ -350,7 +371,9 @@ export const INITIAL_LISTINGS = [
       phoneObfuscated: '010 **** 4892',
       rating: 4.9,
     },
-    images: ['washer_1', 'washer_2'],
+    image: '/images/products/washer_1.webp',
+    images: ['/images/products/washer_1.webp', '/images/products/washer_2.webp'],
+    thumbnail: '/images/products/washer_1.webp',
     createdAt: 'منذ ٣ ساعات',
     viewsCount: 142,
     status: 'active', // 'active' | 'sold' | 'removed'
@@ -375,7 +398,9 @@ export const INITIAL_LISTINGS = [
       phoneObfuscated: '012 **** 9011',
       rating: 4.8,
     },
-    images: ['dining_1'],
+    image: '/images/products/dining_1.webp',
+    images: ['/images/products/dining_1.webp'],
+    thumbnail: '/images/products/dining_1.webp',
     createdAt: 'منذ ٥ ساعات',
     viewsCount: 289,
     status: 'active',
@@ -400,7 +425,9 @@ export const INITIAL_LISTINGS = [
       phoneObfuscated: '011 **** 3320',
       rating: 5.0,
     },
-    images: ['tv_1'],
+    image: '/images/products/tv_1.webp',
+    images: ['/images/products/tv_1.webp'],
+    thumbnail: '/images/products/tv_1.webp',
     createdAt: 'اليوم',
     viewsCount: 310,
     status: 'active',
@@ -425,9 +452,65 @@ export const INITIAL_LISTINGS = [
       phoneObfuscated: '015 **** 7762',
       rating: 4.85,
     },
-    images: ['tool_1'],
+    image: '/images/products/tool_1.webp',
+    images: ['/images/products/tool_1.webp'],
+    thumbnail: '/images/products/tool_1.webp',
     createdAt: 'أمس',
     viewsCount: 94,
+    status: 'active',
+    isOwner: false,
+  },
+  {
+    id: 'item-5',
+    title: 'ثلاجة شارب نوفروست سيلفر ٤٥٠ لتر بحالة ممتازة',
+    titleEn: 'Sharp No-Frost Silver Refrigerator 450L - Excellent',
+    category: 'appliances',
+    priceEgp: 14800,
+    originalPriceEgp: 22000,
+    condition: 'like_new',
+    conditionLabelAr: 'استعمال نظيف جداً',
+    conditionLabelEn: 'Like New',
+    governorate: 'الجيزة',
+    location: 'الدقي • شارع مصدق',
+    description: 'ثلاجة شارب سيلفر ديجيتال بلازما كلاستر مانعة للروائح، تبريد سريع موفرة للطاقة، خالية من أي خدوش ومعها الضمان ساري.',
+    seller: {
+      name: 'د/ سارة فهمي',
+      joinedDate: 'عضو منذ ٢٠٢٤',
+      phoneObfuscated: '010 **** 9912',
+      rating: 4.95,
+    },
+    image: '/images/products/fridge_1.webp',
+    images: ['/images/products/fridge_1.webp'],
+    thumbnail: '/images/products/fridge_1.webp',
+    createdAt: 'منذ ساعتين',
+    viewsCount: 185,
+    status: 'active',
+    isOwner: false,
+  },
+  {
+    id: 'item-6',
+    title: 'تكييف كاريير أوبتيماكس ٢.٢٥ حصان بارد ساخن ديجيتال',
+    titleEn: 'Carrier Optimax 2.25 HP Split AC Unit - Cold/Hot',
+    category: 'appliances',
+    priceEgp: 12500,
+    originalPriceEgp: 19500,
+    condition: 'good',
+    conditionLabelAr: 'بحالة جيدة جداً',
+    conditionLabelEn: 'Very Good',
+    governorate: 'القاهرة',
+    location: 'مصر الجديدة • روكسي',
+    description: 'تكييف كاريير ٢.٢٥ حصان تم عمل صيانة دورية وتنظيف كامل وشحن فريون، يعمل بكفاءة تبريد عالية ومعاه الريموت والوصلات النحاسية الأصلية.',
+    seller: {
+      name: 'أ/ ياسين مراد',
+      joinedDate: 'عضو منذ ٢٠٢٣',
+      phoneObfuscated: '012 **** 3450',
+      rating: 4.8,
+    },
+    image: '/images/products/ac_unit_1.webp',
+    images: ['/images/products/ac_unit_1.webp'],
+    thumbnail: '/images/products/ac_unit_1.webp',
+    createdAt: 'اليوم',
+    viewsCount: 220,
     status: 'active',
     isOwner: false,
   },
@@ -673,9 +756,14 @@ export function withdrawProOffer(offerId) {
 
 export function saveUserListing(listingData) {
   const current = getUserListings();
+  const defaultImg = '/images/products/appliance_1.webp';
+  const primaryImg = listingData.image || (listingData.images && listingData.images[0]) || defaultImg;
   const newListing = {
     ...listingData,
     id: `item-${Date.now().toString().slice(-4)}`,
+    image: primaryImg,
+    images: listingData.images && listingData.images.length > 0 ? listingData.images : [primaryImg],
+    thumbnail: listingData.thumbnail || primaryImg,
     createdAt: 'الآن',
     createdAtEn: 'Just now',
     viewsCount: 1,
@@ -744,4 +832,71 @@ export function resetDemoData() {
   localStorage.removeItem(FAVORITES_KEY);
   localStorage.removeItem(PRO_PROFILE_KEY);
   localStorage.removeItem(CONVERSATIONS_KEY);
+  localStorage.removeItem(AUTH_USER_KEY);
+}
+
+// --- DEMO AUTHENTICATION & SESSION MANAGEMENT (Phase 5.1) ---
+export const AUTH_USER_KEY = 'qareeb_auth_user';
+
+export const DEMO_USERS = {
+  customer: {
+    id: 'demo-cust-1',
+    name: 'أحمد محمود',
+    email: 'customer@qareeb.demo',
+    phone: '01012345678',
+    role: 'customer',
+    roleLabelAr: 'عميل تجريبي',
+    roleLabelEn: 'Demo Customer',
+    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80',
+    isDemo: true,
+  },
+  professional: {
+    id: 'demo-pro-1',
+    name: 'م/ أحمد الصاوي',
+    email: 'pro@qareeb.demo',
+    phone: '01098765432',
+    role: 'professional',
+    roleLabelAr: 'فني محترف تجريبي',
+    roleLabelEn: 'Demo Professional',
+    specialtyAr: 'هندسة تكييف وتبريد',
+    specialtyEn: 'HVAC Specialist',
+    avatar: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=150&q=80',
+    isDemo: true,
+  },
+  admin: {
+    id: 'demo-admin-1',
+    name: 'إدارة المنصة (تجريبي)',
+    email: 'admin@qareeb.demo',
+    phone: '01000000000',
+    role: 'admin',
+    roleLabelAr: 'مسؤول نظام تجريبي',
+    roleLabelEn: 'Demo Platform Admin',
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80',
+    isDemo: true,
+  },
+};
+
+export function getAuthUser() {
+  const user = safeGet(AUTH_USER_KEY, null);
+  if (!user || typeof user !== 'object' || !user.role) {
+    return null;
+  }
+  return user;
+}
+
+export function setAuthUser(user) {
+  safeSet(AUTH_USER_KEY, user);
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('qareeb_auth_changed', { detail: user }));
+  }
+  return user;
+}
+
+export function clearAuthUser() {
+  try {
+    localStorage.removeItem(AUTH_USER_KEY);
+  } catch (e) {}
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('qareeb_auth_changed', { detail: null }));
+  }
 }

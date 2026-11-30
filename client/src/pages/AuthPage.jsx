@@ -23,7 +23,11 @@ import {
   AlertCircle,
   Eye,
   Globe,
+  Shield,
+  Info,
+  Sparkles,
 } from 'lucide-react';
+import { setAuthUser, DEMO_USERS } from '../data/mockData';
 
 export function AuthPage({ initialMode = 'login', onNavigate }) {
   const { language, toggleLanguage, t, isRTL } = useDirection();
@@ -41,7 +45,6 @@ export function AuthPage({ initialMode = 'login', onNavigate }) {
   // Validation errors & feedback
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitSuccess, setSubmitSuccess] = useState(false);
 
   const ArrowIcon = isRTL ? ArrowLeft : ArrowRight;
 
@@ -68,20 +71,20 @@ export function AuthPage({ initialMode = 'login', onNavigate }) {
     if (mode === 'register') {
       if (!fullName.trim()) {
         newErrors.fullName =
-          language === 'ar' ? 'الاسم الكامل مطلوب' : 'Full name is required';
+          language === 'ar' ? 'الاسم الكامل مطلوب (مثال: محمد أحمد)' : 'Full name is required';
       }
 
       if (password !== confirmPassword) {
         newErrors.confirmPassword =
           language === 'ar'
-            ? 'كلمة المرور غير متطابقة'
+            ? 'كلمة المرور غير متطابقة مع التأكيد'
             : 'Passwords do not match';
       }
 
       if (!agreeTerms) {
         newErrors.terms =
           language === 'ar'
-            ? 'يجب الموافقة على الشروط والأحكام للاستمرار'
+            ? 'يجب الموافقة على شروط الاستخدام وسياسة الخصوصية للاستمرار'
             : 'You must accept the terms to continue';
       }
     }
@@ -90,16 +93,69 @@ export function AuthPage({ initialMode = 'login', onNavigate }) {
     return Object.keys(newErrors).length === 0;
   };
 
+  const handleDemoLogin = (roleKey) => {
+    const demoUser = DEMO_USERS[roleKey] || DEMO_USERS.customer;
+    setAuthUser(demoUser);
+    const target = roleKey === 'admin' ? 'dashboard-admin' : roleKey === 'professional' ? 'dashboard-pro' : 'dashboard-customer';
+    if (onNavigate) {
+      onNavigate(target);
+    }
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!validateForm()) return;
 
     setIsSubmitting(true);
-    // Simulate UI validation cycle (backend hooked up in Phase 5)
+
     setTimeout(() => {
       setIsSubmitting(false);
-      setSubmitSuccess(true);
-    }, 1000);
+
+      if (mode === 'register') {
+        const newUser = {
+          id: `demo-reg-${Date.now().toString().slice(-4)}`,
+          name: fullName.trim(),
+          email: identifier.includes('@') ? identifier.trim() : `${identifier.trim()}@demo.qareeb.eg`,
+          phone: identifier.includes('@') ? '01012345678' : identifier.trim(),
+          role: role,
+          roleLabelAr: role === 'professional' ? 'فني محترف تجريبي' : 'عميل تجريبي',
+          roleLabelEn: role === 'professional' ? 'Demo Professional' : 'Demo Customer',
+          isDemo: true,
+          createdAt: new Date().toISOString(),
+        };
+        setAuthUser(newUser);
+        const target = role === 'professional' ? 'dashboard-pro' : 'dashboard-customer';
+        if (onNavigate) onNavigate(target);
+      } else {
+        // Login mode
+        let detectedRole = 'customer';
+        const idLower = identifier.toLowerCase();
+        if (idLower.includes('admin') || identifier.includes('مسؤول') || idLower.includes('إدارة')) {
+          detectedRole = 'admin';
+        } else if (idLower.includes('pro') || identifier.includes('فني') || idLower.includes('صاوي') || idLower.includes('tech')) {
+          detectedRole = 'professional';
+        }
+
+        const loggedUser = {
+          id: `demo-${detectedRole}-${Date.now().toString().slice(-4)}`,
+          name: detectedRole === 'admin'
+            ? 'إدارة المنصة (تجريبي)'
+            : detectedRole === 'professional'
+            ? 'م/ أحمد الصاوي (تجريبي)'
+            : fullName.trim() || 'أحمد محمود (تجريبي)',
+          email: identifier.includes('@') ? identifier.trim() : `${identifier.trim()}@demo.qareeb.eg`,
+          phone: identifier.includes('@') ? '01012345678' : identifier.trim(),
+          role: detectedRole,
+          roleLabelAr: detectedRole === 'admin' ? 'مسؤول نظام تجريبي' : detectedRole === 'professional' ? 'فني محترف تجريبي' : 'عميل تجريبي',
+          roleLabelEn: detectedRole === 'admin' ? 'Demo Platform Admin' : detectedRole === 'professional' ? 'Demo Professional' : 'Demo Customer',
+          isDemo: true,
+          lastLogin: new Date().toISOString(),
+        };
+        setAuthUser(loggedUser);
+        const target = detectedRole === 'admin' ? 'dashboard-admin' : detectedRole === 'professional' ? 'dashboard-pro' : 'dashboard-customer';
+        if (onNavigate) onNavigate(target);
+      }
+    }, 300);
   };
 
   return (
@@ -202,7 +258,6 @@ export function AuthPage({ initialMode = 'login', onNavigate }) {
                       onClick={() => {
                         setMode('register');
                         setErrors({});
-                        setSubmitSuccess(false);
                       }}
                       className="text-brand-blue font-semibold hover:underline"
                     >
@@ -217,7 +272,6 @@ export function AuthPage({ initialMode = 'login', onNavigate }) {
                       onClick={() => {
                         setMode('login');
                         setErrors({});
-                        setSubmitSuccess(false);
                       }}
                       className="text-brand-blue font-semibold hover:underline"
                     >
@@ -227,23 +281,6 @@ export function AuthPage({ initialMode = 'login', onNavigate }) {
                 )}
               </BodyText>
             </div>
-
-            {/* Success Banner */}
-            {submitSuccess && (
-              <div className="p-4 rounded-xl bg-brand-green-light border border-emerald-300 text-brand-green flex items-start gap-3 animate-fade-in-up">
-                <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
-                <div className="text-xs">
-                  <p className="font-bold">
-                    {language === 'ar' ? 'تم التحقق من النموذج بنجاح!' : 'Validation successful!'}
-                  </p>
-                  <p className="mt-0.5 text-emerald-700">
-                    {language === 'ar'
-                      ? 'واجهة المصادقة جاهزة للربط مع خادم API في المرحلة ٥.'
-                      : 'Auth UI is validated and ready for backend API connection in Phase 5.'}
-                  </p>
-                </div>
-              </div>
-            )}
 
             {/* Auth Form */}
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -407,6 +444,94 @@ export function AuthPage({ initialMode = 'login', onNavigate }) {
                 </Button>
               </div>
             </form>
+
+            {/* Demo Quick-Access Options (Phase 5.1) */}
+            {mode === 'login' && (
+              <div className="pt-4 border-t border-brand-border space-y-3">
+                <div className="flex items-center gap-2">
+                  <div className="h-px bg-brand-border flex-1" />
+                  <span className="text-xs text-brand-text-muted font-medium px-1">
+                    {language === 'ar' ? 'أو الدخول المباشر بحساب تجريبي' : 'Or quick-access with a demo account'}
+                  </span>
+                  <div className="h-px bg-brand-border flex-1" />
+                </div>
+
+                {/* Demo Accounts Notice */}
+                <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80 text-[11px] text-amber-800 flex items-start gap-2">
+                  <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                  <div>
+                    <span className="font-semibold block mb-0.5">
+                      {language === 'ar' ? 'جلسات عرض تجريبية (Frontend Demo)' : 'Frontend Demo Walkthrough'}
+                    </span>
+                    <span className="text-[10px] text-amber-700 leading-relaxed block">
+                      {language === 'ar'
+                        ? 'اختر أحد الأدوار التالية للدخول الفوري وتجربة لوحة التحكم الخاصة به بدون كلمة مرور.'
+                        : 'Choose a role to instantly enter and test its dashboard experience without a password.'}
+                    </span>
+                  </div>
+                </div>
+
+                {/* 3 Dedicated Demo Role Buttons */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleDemoLogin('customer')}
+                    className="p-2.5 rounded-xl border border-brand-border bg-brand-bg hover:bg-brand-blue-light/50 hover:border-brand-blue/50 text-start transition-all group"
+                  >
+                    <div className="flex items-center justify-between mb-1">
+                      <User className="w-4 h-4 text-brand-blue" />
+                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-100 text-brand-blue">
+                        {language === 'ar' ? 'عميل' : 'Customer'}
+                      </span>
+                    </div>
+                    <p className="text-xs font-bold text-brand-navy group-hover:text-brand-blue">
+                      {language === 'ar' ? 'دخول كعميل تجريبي' : 'Demo Customer'}
+                    </p>
+                    <p className="text-[10px] text-brand-text-muted truncate mt-0.5">
+                      {language === 'ar' ? 'طلب وقبول خدمات' : 'Browse & request'}
+                    </p>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleDemoLogin('professional')}
+                    className="p-2.5 rounded-xl border border-brand-border bg-brand-bg hover:bg-brand-green-light/50 hover:border-brand-green/50 text-start transition-all group"
+                  >
+                    <div className="flex items-center justify-between mb-1">
+                      <Briefcase className="w-4 h-4 text-brand-green" />
+                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-brand-green">
+                        {language === 'ar' ? 'فني' : 'Pro'}
+                      </span>
+                    </div>
+                    <p className="text-xs font-bold text-brand-navy group-hover:text-brand-green">
+                      {language === 'ar' ? 'دخول كفني محترف' : 'Demo Professional'}
+                    </p>
+                    <p className="text-[10px] text-brand-text-muted truncate mt-0.5">
+                      {language === 'ar' ? 'تقديم عروض وأسعار' : 'Submit offers & jobs'}
+                    </p>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleDemoLogin('admin')}
+                    className="p-2.5 rounded-xl border border-brand-border bg-brand-bg hover:bg-slate-200/60 hover:border-slate-400 text-start transition-all group"
+                  >
+                    <div className="flex items-center justify-between mb-1">
+                      <Shield className="w-4 h-4 text-slate-700" />
+                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-800">
+                        {language === 'ar' ? 'مسؤول' : 'Admin'}
+                      </span>
+                    </div>
+                    <p className="text-xs font-bold text-brand-navy group-hover:text-slate-900">
+                      {language === 'ar' ? 'دخول كمسؤول' : 'Demo Admin'}
+                    </p>
+                    <p className="text-[10px] text-brand-text-muted truncate mt-0.5">
+                      {language === 'ar' ? 'إشراف وتحقق تجريبي' : 'Platform moderation'}
+                    </p>
+                  </button>
+                </div>
+              </div>
+            )}
 
             {/* Back to Homepage */}
             <div className="text-center pt-2">

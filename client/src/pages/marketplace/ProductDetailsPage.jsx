@@ -17,6 +17,7 @@ import {
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
+import { AppImage } from '../../components/ui/AppImage';
 import {
   Heart,
   Share2,
@@ -67,11 +68,13 @@ export function ProductDetailsPage({ product = MOCK_LISTINGS[0], onNavigate, onS
     (item) => item.category === product.category && item.id !== product.id
   ).slice(0, 3);
 
-  const galleryPlaceholders = [
-    { id: 1, label: 'الواجهة الرئيسية للمنتج' },
-    { id: 2, label: 'زاوية جانبية وملاحظات النظافة' },
-    { id: 3, label: 'صورة الملحقات والكتالوجات' },
-  ];
+  const productImages = (product.images && product.images.length > 0)
+    ? product.images
+    : product.image
+    ? [product.image]
+    : ['/images/products/appliance_1.webp'];
+
+  const currentImageSrc = productImages[activeImageIndex] || productImages[0];
 
   return (
     <Section spacing="normal" bg="bg">
@@ -116,19 +119,18 @@ export function ProductDetailsPage({ product = MOCK_LISTINGS[0], onNavigate, onS
           {/* Visual Gallery Column (7 cols) */}
           <div className="lg:col-span-7 space-y-4">
             {/* Main Image Frame */}
-            <div className="w-full h-80 sm:h-96 rounded-3xl bg-slate-100 border border-brand-border relative overflow-hidden flex items-center justify-center shadow-qareeb-card">
-              <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-tr from-slate-100 to-slate-200 text-slate-400 p-6 text-center">
-                <ShoppingBag className="w-20 h-20 opacity-40 mb-3" />
-                <h4 className="font-bold text-sm text-slate-600 max-w-sm">
-                  {product.title}
-                </h4>
-                <span className="text-xs text-slate-500 mt-1">
-                  {galleryPlaceholders[activeImageIndex]?.label}
-                </span>
-              </div>
+            <div className="w-full h-80 sm:h-96 rounded-3xl bg-slate-100 dark:bg-slate-800 border border-brand-border relative overflow-hidden shadow-qareeb-card">
+              <AppImage
+                src={currentImageSrc}
+                alt={product.title}
+                fit="contain"
+                className="p-2 sm:p-4"
+                fallbackIcon={ShoppingBag}
+                fallbackText={product.title}
+              />
 
               {/* Status Badges */}
-              <div className="absolute top-4 start-4 flex items-center gap-2">
+              <div className="absolute top-4 start-4 flex items-center gap-2 pointer-events-none">
                 <Badge variant="navy" size="md">
                   {product.conditionLabelAr}
                 </Badge>
@@ -137,30 +139,38 @@ export function ProductDetailsPage({ product = MOCK_LISTINGS[0], onNavigate, onS
                 </Badge>
               </div>
 
-              <div className="absolute bottom-4 end-4 bg-black/60 backdrop-blur-sm text-white px-2.5 py-1 rounded-lg text-xs font-mono">
-                {activeImageIndex + 1} / {galleryPlaceholders.length}
+              <div className="absolute bottom-4 end-4 bg-black/60 backdrop-blur-sm text-white px-2.5 py-1 rounded-lg text-xs font-mono pointer-events-none">
+                {activeImageIndex + 1} / {productImages.length}
               </div>
             </div>
 
             {/* Thumbnail Navigation */}
-            <div className="flex items-center gap-3">
-              {galleryPlaceholders.map((thumb, idx) => (
-                <button
-                  key={thumb.id}
-                  onClick={() => setActiveImageIndex(idx)}
-                  className={`
-                    w-24 h-18 rounded-xl border-2 overflow-hidden bg-slate-50 p-2 flex items-center justify-center text-[10px] text-center font-medium transition-all
-                    ${
-                      activeImageIndex === idx
-                        ? 'border-brand-blue ring-2 ring-brand-blue/20 bg-blue-50/50 text-brand-blue'
-                        : 'border-brand-border text-brand-text-muted hover:border-gray-300'
-                    }
-                  `}
-                >
-                  {thumb.label}
-                </button>
-              ))}
-            </div>
+            {productImages.length > 1 && (
+              <div className="flex items-center gap-3 overflow-x-auto pb-1">
+                {productImages.map((imgSrc, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setActiveImageIndex(idx)}
+                    className={`
+                      w-20 h-20 rounded-xl border-2 overflow-hidden bg-slate-50 dark:bg-slate-800 p-1 flex items-center justify-center transition-all shrink-0
+                      ${
+                        activeImageIndex === idx
+                          ? 'border-brand-blue ring-2 ring-brand-blue/20'
+                          : 'border-brand-border hover:border-gray-300 opacity-70 hover:opacity-100'
+                      }
+                    `}
+                  >
+                    <AppImage
+                      src={imgSrc}
+                      alt={`${product.title} - ${idx + 1}`}
+                      fit="contain"
+                      containerClassName="w-full h-full"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
 
             {/* Description & Technical Specs */}
             <Card className="p-6 border-brand-border space-y-4 mt-6">
@@ -341,8 +351,13 @@ export function ProductDetailsPage({ product = MOCK_LISTINGS[0], onNavigate, onS
                   onClick={() => onSelectProduct && onSelectProduct(item)}
                 >
                   <div>
-                    <div className="h-40 rounded-xl bg-slate-100 mb-3 flex items-center justify-center text-slate-400">
-                      <ShoppingBag className="w-10 h-10 opacity-40" />
+                    <div className="h-40 rounded-xl bg-slate-100 dark:bg-slate-800 mb-3 overflow-hidden border border-brand-border">
+                      <AppImage
+                        src={item.thumbnail || item.image || item.images?.[0]}
+                        alt={item.title}
+                        fit="cover"
+                        fallbackIcon={ShoppingBag}
+                      />
                     </div>
                     <CardTitle className="text-sm line-clamp-1 mb-1">
                       {item.title}

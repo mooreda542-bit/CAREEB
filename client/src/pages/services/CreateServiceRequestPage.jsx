@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useDirection } from '../../context/DirectionContext';
 import { SERVICE_CATEGORIES, saveUserRequest } from '../../data/mockData';
 import { Container } from '../../components/ui/Container';
@@ -40,6 +40,12 @@ export function CreateServiceRequestPage({ initialCategory, onNavigate, onViewOf
 
   // Form State
   const [selectedCategory, setSelectedCategory] = useState(initialCategory || 'plumbing');
+
+  useEffect(() => {
+    if (initialCategory) {
+      setSelectedCategory(initialCategory);
+    }
+  }, [initialCategory]);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [urgency, setUrgency] = useState('normal'); // 'urgent' | 'normal' | 'scheduled'
@@ -61,6 +67,7 @@ export function CreateServiceRequestPage({ initialCategory, onNavigate, onViewOf
     carpentry: Hammer,
     painting: Paintbrush,
     cleaning: Sparkles,
+    appliance_repair: Wrench,
     maintenance: Settings,
   };
 

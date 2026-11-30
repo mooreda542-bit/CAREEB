@@ -8,6 +8,7 @@ import { DashboardSectionCard } from '../../../components/dashboard/DashboardSec
 import { DashboardStatusBadge } from '../../../components/dashboard/DashboardStatusBadge';
 import { DashboardEmptyState } from '../../../components/dashboard/DashboardEmptyState';
 import { Button } from '../../../components/ui/Button';
+import { AppImage } from '../../../components/ui/AppImage';
 import {
   getUserRequests,
   getUserListings,
@@ -840,11 +841,14 @@ export function AdminDashboardPage({ onNavigate, onSwitchRole }) {
                         key={item.id}
                         className="p-4 rounded-2xl border border-brand-border bg-brand-surface flex items-start gap-4"
                       >
-                        <img
-                          src={item.image || 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=200'}
-                          alt={item.title}
-                          className="w-20 h-20 rounded-xl object-cover shrink-0 border border-brand-border"
-                        />
+                        <div className="w-20 h-20 rounded-xl overflow-hidden shrink-0 border border-brand-border">
+                          <AppImage
+                            src={item.thumbnail || item.image || item.images?.[0] || '/images/products/appliance_1.webp'}
+                            alt={item.title}
+                            fit="cover"
+                            fallbackIcon={ShoppingBag}
+                          />
+                        </div>
                         <div className="flex-1 space-y-1 text-xs">
                           <div className="flex items-center justify-between">
                             <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-brand-bg text-brand-text-secondary border border-brand-border">

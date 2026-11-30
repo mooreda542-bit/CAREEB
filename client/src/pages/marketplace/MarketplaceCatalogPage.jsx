@@ -18,6 +18,7 @@ import {
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
+import { AppImage } from '../../components/ui/AppImage';
 import {
   Search,
   MapPin,
@@ -362,14 +363,15 @@ export function MarketplaceCatalogPage({ onNavigate, onSelectProduct, onPublishL
                       >
                         <div>
                           {/* Image Thumbnail with category & condition badges */}
-                          <div className="h-48 rounded-xl bg-slate-100 relative overflow-hidden mb-3 border border-gray-100 flex items-center justify-center">
-                            {/* Graphic Representation */}
-                            <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-tr from-slate-100 to-slate-200 text-slate-400 group-hover:scale-105 transition-transform duration-300">
-                              <ShoppingBag className="w-14 h-14 opacity-40 mb-1" />
-                              <span className="text-[11px] font-semibold opacity-60 uppercase tracking-wider">
-                                {item.category}
-                              </span>
-                            </div>
+                          <div className="h-48 rounded-xl bg-slate-100 dark:bg-slate-800 relative overflow-hidden mb-3 border border-gray-100 dark:border-brand-border">
+                            <AppImage
+                              src={item.thumbnail || item.image || (item.images && item.images[0])}
+                              alt={item.title}
+                              fit="cover"
+                              className="group-hover:scale-105 transition-transform duration-300"
+                              fallbackIcon={ShoppingBag}
+                              fallbackText={item.category}
+                            />
 
                             {/* Top Start Badge */}
                             <div className="absolute top-2.5 start-2.5">
