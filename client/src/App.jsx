@@ -3,25 +3,38 @@ import { useDirection } from './context/DirectionContext';
 import { Shell } from './components/layout/Shell';
 import { HomePage } from './pages/HomePage';
 import { AuthPage } from './pages/AuthPage';
-import { Container } from './components/ui/Container';
-import { Section } from './components/ui/Section';
-import { PageTitle, SectionTitle, BodyText, SubtleText } from './components/ui/Typography';
-import { Button } from './components/ui/Button';
-import { Badge } from './components/ui/Badge';
-import { Wrench, ShoppingBag, ArrowLeft, ArrowRight, Sparkles, Layers } from 'lucide-react';
+
+// Phase 3: Services Marketplace Pages
+import { ServicesDirectoryPage } from './pages/services/ServicesDirectoryPage';
+import { CreateServiceRequestPage } from './pages/services/CreateServiceRequestPage';
+import { ServiceOffersComparisonPage } from './pages/services/ServiceOffersComparisonPage';
+
+// Phase 3: Second-Hand Marketplace Pages
+import { MarketplaceCatalogPage } from './pages/marketplace/MarketplaceCatalogPage';
+import { ProductDetailsPage } from './pages/marketplace/ProductDetailsPage';
+import { PublishListingPage } from './pages/marketplace/PublishListingPage';
+
+import { MOCK_LISTINGS } from './data/mockData';
 
 export default function App() {
   const { language, t, isRTL } = useDirection();
-  const [currentPage, setCurrentPage] = useState('home'); // 'home' | 'login' | 'register' | 'services' | 'marketplace' | 'how-it-works'
 
-  const ArrowIcon = isRTL ? ArrowLeft : ArrowRight;
+  // Navigation router state
+  const [currentPage, setCurrentPage] = useState('home');
+  const [targetCategory, setTargetCategory] = useState('plumbing');
+  const [targetRequestId, setTargetRequestId] = useState('req-101');
+  const [selectedProduct, setSelectedProduct] = useState(MOCK_LISTINGS[0]);
 
-  const navigateTo = (page) => {
+  const navigateTo = (page, params = {}) => {
+    if (params.category) setTargetCategory(params.category);
+    if (params.requestId) setTargetRequestId(params.requestId);
+    if (params.product) setSelectedProduct(params.product);
+
     setCurrentPage(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Split-screen Authentication View
+  // 1. Authentication View (Split-Screen)
   if (currentPage === 'login' || currentPage === 'register') {
     return (
       <AuthPage
@@ -31,46 +44,80 @@ export default function App() {
     );
   }
 
-  // Placeholder preview views for Services & Marketplace during Phase 2 (full workflows in Phase 3)
-  if (currentPage === 'services' || currentPage === 'marketplace' || currentPage === 'how-it-works') {
+  // 2. Services Marketplace Routes
+  if (currentPage === 'services') {
     return (
-      <Shell activePage={currentPage} onNavigate={navigateTo}>
-        <Section spacing="lg">
-          <Container size="narrow">
-            <div className="text-center py-12 space-y-6">
-              <Badge variant="primary" size="md">
-                {language === 'ar' ? 'المرحلة القادمة — المرحلة ٣' : 'Upcoming — Phase 3'}
-              </Badge>
-              <PageTitle>
-                {currentPage === 'services'
-                  ? t('brand.servicesTag')
-                  : currentPage === 'marketplace'
-                  ? t('brand.marketplaceTag')
-                  : t('nav.howItWorks')}
-              </PageTitle>
-              <BodyText size="lg" className="max-w-xl mx-auto">
-                {language === 'ar'
-                  ? 'تم تجهيز الهيكل البصري الكامل ونماذج العرض في الصفحة الرئيسية. سيتم بناء الصفحات المخصصة بالكامل (قوائم الفئات، تفاصيل الإعلانات، ومقارنة العروض) في المرحلة ٣.'
-                  : 'The visual structure is fully prepared on the Homepage. Dedicated catalog pages, offer comparisons, and listing creation will be built in Phase 3.'}
-              </BodyText>
-              <div className="flex justify-center gap-3 pt-4">
-                <Button variant="primary" onClick={() => navigateTo('home')}>
-                  {language === 'ar' ? 'العودة للصفحة الرئيسية' : 'Return to Homepage'}
-                </Button>
-                <Button variant="outline" onClick={() => navigateTo('register')}>
-                  {t('nav.register')}
-                </Button>
-              </div>
-            </div>
-          </Container>
-        </Section>
+      <Shell activePage="services" onNavigate={navigateTo}>
+        <ServicesDirectoryPage
+          onNavigate={navigateTo}
+          onRequestService={(category) => navigateTo('services-create', { category })}
+        />
       </Shell>
     );
   }
 
-  // Default: Complete Phase 2 Homepage
+  if (currentPage === 'services-create') {
+    return (
+      <Shell activePage="services" onNavigate={navigateTo}>
+        <CreateServiceRequestPage
+          initialCategory={targetCategory}
+          onNavigate={navigateTo}
+          onViewOffers={(requestId) => navigateTo('services-offers', { requestId })}
+        />
+      </Shell>
+    );
+  }
+
+  if (currentPage === 'services-offers') {
+    return (
+      <Shell activePage="services" onNavigate={navigateTo}>
+        <ServiceOffersComparisonPage
+          requestId={targetRequestId}
+          onNavigate={navigateTo}
+        />
+      </Shell>
+    );
+  }
+
+  // 3. Second-Hand Marketplace Routes
+  if (currentPage === 'marketplace') {
+    return (
+      <Shell activePage="marketplace" onNavigate={navigateTo}>
+        <MarketplaceCatalogPage
+          onNavigate={navigateTo}
+          onSelectProduct={(product) => navigateTo('marketplace-product', { product })}
+          onPublishListing={() => navigateTo('marketplace-publish')}
+        />
+      </Shell>
+    );
+  }
+
+  if (currentPage === 'marketplace-product') {
+    return (
+      <Shell activePage="marketplace" onNavigate={navigateTo}>
+        <ProductDetailsPage
+          product={selectedProduct}
+          onNavigate={navigateTo}
+          onSelectProduct={(product) => navigateTo('marketplace-product', { product })}
+        />
+      </Shell>
+    );
+  }
+
+  if (currentPage === 'marketplace-publish') {
+    return (
+      <Shell activePage="marketplace" onNavigate={navigateTo}>
+        <PublishListingPage
+          onNavigate={navigateTo}
+          onListingCreated={(newListing) => navigateTo('marketplace-product', { product: newListing })}
+        />
+      </Shell>
+    );
+  }
+
+  // Default: Homepage
   return (
-    <Shell activePage={currentPage} onNavigate={navigateTo}>
+    <Shell activePage="home" onNavigate={navigateTo}>
       <HomePage onNavigate={navigateTo} />
     </Shell>
   );
