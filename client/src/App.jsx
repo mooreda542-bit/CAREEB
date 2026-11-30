@@ -14,6 +14,11 @@ import { MarketplaceCatalogPage } from './pages/marketplace/MarketplaceCatalogPa
 import { ProductDetailsPage } from './pages/marketplace/ProductDetailsPage';
 import { PublishListingPage } from './pages/marketplace/PublishListingPage';
 
+// Phase 4.1: Dashboard Pages
+import { CustomerDashboardPage } from './pages/dashboards/customer/CustomerDashboardPage';
+import { ProfessionalDashboardPage } from './pages/dashboards/professional/ProfessionalDashboardPage';
+import { AdminDashboardPage } from './pages/dashboards/admin/AdminDashboardPage';
+
 import { MOCK_LISTINGS } from './data/mockData';
 
 export default function App() {
@@ -44,7 +49,35 @@ export default function App() {
     );
   }
 
-  // 2. Services Marketplace Routes
+  // 2. Dashboards (Phase 4.1)
+  if (currentPage === 'dashboard' || currentPage === 'dashboard-customer') {
+    return (
+      <CustomerDashboardPage
+        onNavigate={navigateTo}
+        onSwitchRole={(role) => navigateTo(`dashboard-${role === 'customer' ? 'customer' : role === 'professional' ? 'pro' : 'admin'}`)}
+      />
+    );
+  }
+
+  if (currentPage === 'dashboard-pro') {
+    return (
+      <ProfessionalDashboardPage
+        onNavigate={navigateTo}
+        onSwitchRole={(role) => navigateTo(`dashboard-${role === 'customer' ? 'customer' : role === 'professional' ? 'pro' : 'admin'}`)}
+      />
+    );
+  }
+
+  if (currentPage === 'dashboard-admin') {
+    return (
+      <AdminDashboardPage
+        onNavigate={navigateTo}
+        onSwitchRole={(role) => navigateTo(`dashboard-${role === 'customer' ? 'customer' : role === 'professional' ? 'pro' : 'admin'}`)}
+      />
+    );
+  }
+
+  // 3. Services Marketplace Routes
   if (currentPage === 'services') {
     return (
       <Shell activePage="services" onNavigate={navigateTo}>
@@ -79,7 +112,7 @@ export default function App() {
     );
   }
 
-  // 3. Second-Hand Marketplace Routes
+  // 4. Second-Hand Marketplace Routes
   if (currentPage === 'marketplace') {
     return (
       <Shell activePage="marketplace" onNavigate={navigateTo}>

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useDirection } from '../../context/DirectionContext';
 import { Button } from '../ui/Button';
-import { Globe, Menu, X, Shield, Wrench, ShoppingBag } from 'lucide-react';
+import { Globe, Menu, X, Shield, Wrench, ShoppingBag, LayoutDashboard } from 'lucide-react';
 
 export function Navbar({ onNavigate, activePage = 'home' }) {
   const { language, toggleLanguage, t, isRTL } = useDirection();
@@ -11,6 +11,7 @@ export function Navbar({ onNavigate, activePage = 'home' }) {
     { id: 'home', label: t('nav.home') },
     { id: 'services', label: t('nav.services'), icon: Wrench },
     { id: 'marketplace', label: t('nav.marketplace'), icon: ShoppingBag },
+    { id: 'dashboard-customer', label: t('nav.dashboard'), icon: LayoutDashboard },
     { id: 'how-it-works', label: t('nav.howItWorks') },
   ];
 
