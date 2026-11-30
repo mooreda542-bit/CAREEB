@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useDirection } from '../../context/DirectionContext';
 import { Button } from '../ui/Button';
 import { Globe, Menu, X, Shield, Wrench, ShoppingBag, LayoutDashboard } from 'lucide-react';
+import { ThemeToggle } from '../ui/ThemeToggle';
 
 export function Navbar({ onNavigate, activePage = 'home' }) {
   const { language, toggleLanguage, t, isRTL } = useDirection();
@@ -72,8 +73,11 @@ export function Navbar({ onNavigate, activePage = 'home' }) {
             </nav>
           </div>
 
-          {/* Actions: Language Toggle & CTAs */}
+          {/* Actions: Theme Toggle, Language Toggle & CTAs */}
           <div className="flex items-center gap-2 sm:gap-3">
+            {/* Dark Mode Toggle */}
+            <ThemeToggle />
+
             {/* Language Switcher */}
             <button
               onClick={toggleLanguage}

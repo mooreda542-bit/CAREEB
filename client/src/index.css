@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  /* Brand Palette Tokens */
+  /* Brand Palette Tokens - Light Mode */
   --color-primary-navy: #102A43;
   --color-primary-navy-light: #1B3A5C;
   --color-primary-navy-dark: #0B1C2D;
@@ -45,6 +45,37 @@
   --radius-full: 9999px;
 }
 
+/* Dark Mode Tokens (Linear/Vercel SaaS Inspired Palette) */
+.dark,
+[data-theme="dark"] {
+  --color-primary-navy: #F8FAFC;
+  --color-primary-navy-light: #CBD5E1;
+  --color-primary-navy-dark: #050814;
+
+  --color-primary-blue: #3B82F6;
+  --color-primary-blue-hover: #60A5FA;
+  --color-primary-blue-light: rgba(59, 130, 246, 0.16);
+
+  --color-accent-green: #2DD4BF;
+  --color-accent-green-hover: #5EEAD4;
+  --color-accent-green-light: rgba(45, 212, 191, 0.16);
+
+  --color-bg: #0B132B;
+  --color-surface: #162038;
+  --color-border: #24324D;
+
+  --color-text-main: #F8FAFC;
+  --color-text-secondary: #94A3B8;
+  --color-text-muted: #64748B;
+
+  --color-status-error: #F87171;
+  --color-status-error-light: rgba(248, 113, 113, 0.16);
+  --color-status-warning: #FBBF24;
+  --color-status-warning-light: rgba(251, 191, 36, 0.16);
+  --color-status-success: #34D399;
+  --color-status-success-light: rgba(52, 211, 153, 0.16);
+}
+
 /* Direction-aware typography binding */
 [dir="rtl"] {
   --font-primary: var(--font-arabic);
@@ -63,11 +94,39 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 /* Arabic Typography Enhancements */
 [dir="rtl"] body {
   line-height: 1.7;
+}
+
+/* Dark Mode Helper Classes for Component Consistency */
+.dark .bg-white {
+  background-color: var(--color-surface);
+}
+
+.dark .border-brand-border,
+.dark .border-gray-100,
+.dark .border-gray-200 {
+  border-color: var(--color-border);
+}
+
+.dark .bg-gray-50,
+.dark .bg-gray-100 {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.dark .bg-slate-50,
+.dark .bg-slate-100 {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.dark select,
+.dark input,
+.dark textarea {
+  color-scheme: dark;
 }
 
 /* Responsive typography utilities */
@@ -115,12 +174,16 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #94A3B8;
   border-radius: 4px;
 }
 
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+  background: #64748B;
 }
 
 /* Animations & Keyframes */

@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useDirection } from '../../context/DirectionContext';
+import { ThemeToggle } from '../ui/ThemeToggle';
 import {
   Menu,
   Search,
@@ -156,6 +157,9 @@ export function DashboardTopbar({
             {language === 'ar' ? 'إدارة' : 'Admin'}
           </button>
         </div>
+
+        {/* Theme Mode Toggle */}
+        <ThemeToggle />
 
         {/* Language Switcher */}
         <button

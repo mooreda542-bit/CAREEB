@@ -1,6 +1,6 @@
 /**
- * QAREEB (قريب) — Structured Mock Data Architecture (Phase 3)
- * All entries are labeled as DEMO DATA for client demonstration.
+ * QAREEB (قريب) — Comprehensive Mock Data & State Architecture (Phase 4.2)
+ * All entries are strictly labeled as DEMO DATA for client demonstration.
  */
 
 export const SERVICE_CATEGORIES = [
@@ -125,19 +125,15 @@ export const MOCK_PROFESSIONALS = [
       {
         id: 'rev-1',
         author: 'د. طارق مراد',
-        authorEn: 'Dr. Tarek Mourad',
         rating: 5,
         date: 'منذ ٣ أيام',
-        dateEn: '3 days ago',
         comment: 'فني محترم جداً ودقيق في الموعد. قام بفحص التكييف بجهاز كشف التسريب وشحن الفريون والتكييف أصبح تبريده ممتاز.',
       },
       {
         id: 'rev-2',
         author: 'أ/ نرمين حسن',
-        authorEn: 'Nermine Hassan',
         rating: 5,
         date: 'منذ أسبوع',
-        dateEn: '1 week ago',
         comment: 'سريع جداً في الرد وحل مشكلة تنقيط المياه في أقل من نصف ساعة. أنصح بالتعامل معه بشدة.',
       },
     ],
@@ -168,10 +164,8 @@ export const MOCK_PROFESSIONALS = [
       {
         id: 'rev-3',
         author: 'م/ شريف زكي',
-        authorEn: 'Eng. Sherif Zaki',
         rating: 5,
         date: 'منذ يومين',
-        dateEn: '2 days ago',
         comment: 'محمود ممتاز وأمين جداً. وفر عليا تكسير الحمام واكتشف الماسورة المخرومة بدقة بالغة.',
       },
     ],
@@ -202,50 +196,15 @@ export const MOCK_PROFESSIONALS = [
       {
         id: 'rev-4',
         author: 'أ/ كريم فهمي',
-        authorEn: 'Karim Fahmy',
         rating: 5,
         date: 'منذ ٤ أيام',
-        dateEn: '4 days ago',
         comment: 'مهندس فاهم جداً وشغله نظيف ومنظم ومعه كافة معدات قياس الجهد والأمان.',
-      },
-    ],
-  },
-  {
-    id: 'pro-4',
-    name: 'أسطى إبراهيم خليل',
-    nameEn: 'Osta Ibrahim Khalil',
-    titleAr: 'نجار محترف ومجمع أثاث',
-    titleEn: 'Master Carpenter & Furniture Assembler',
-    bioAr: 'خبرة ١٥ عاماً في فك وتركيب غرف النوم والصالونات والمطابخ، وتعديل المقاسات، وإصلاح الكوالين والأبواب والسحابات بدقة متناهية.',
-    bioEn: '15 years of mastery assembling bedrooms, modular kitchens, custom door trims, and lock replacements.',
-    categories: ['carpentry'],
-    serviceAreas: ['مدينة نصر', 'مصر الجديدة', 'القاهرة الجديدة'],
-    serviceAreasEn: ['Nasr City', 'Heliopolis', 'New Cairo'],
-    rating: 4.9,
-    reviewsCount: 112,
-    completedJobs: 165,
-    responseTimeAr: 'خلال ٢٥ دقيقة',
-    responseTimeEn: 'Within 25 mins',
-    hourlyRateEgp: 160,
-    avatarInitial: 'إ',
-    portfolio: [
-      { id: 'pf-8', title: 'تركيب دريسنج روم كامل ٦ ضلف', type: 'أثاث' },
-    ],
-    reviews: [
-      {
-        id: 'rev-5',
-        author: 'أ/ ياسمين عادل',
-        authorEn: 'Yasmine Adel',
-        rating: 5,
-        date: 'منذ ٥ أيام',
-        dateEn: '5 days ago',
-        comment: 'جمع دولاب وسرير معقدين في ساعتين فقط بدون أي خدش، ممتاز وملتزم.',
       },
     ],
   },
 ];
 
-export const MOCK_SERVICE_REQUESTS = [
+export const INITIAL_SERVICE_REQUESTS = [
   {
     id: 'req-101',
     category: 'ac',
@@ -256,16 +215,35 @@ export const MOCK_SERVICE_REQUESTS = [
     governorate: 'القاهرة',
     city: 'التجمع الخامس • حي النرجس',
     locationDetails: 'بالقرب من مسجد فاطمة الشربتلي',
-    urgency: 'urgent', // 'normal' | 'urgent' | 'scheduled'
-    status: 'offers_received', // 'open' | 'offers_received' | 'accepted' | 'completed'
+    urgency: 'urgent',
+    status: 'offers_received', // 'open' | 'offers_received' | 'provider_selected' | 'in_progress' | 'completed' | 'cancelled'
     createdAt: 'منذ ساعتين',
     createdAtEn: '2 hours ago',
     imagesCount: 2,
     offersCount: 3,
+    budgetEgp: '300 - 450',
+  },
+  {
+    id: 'req-102',
+    category: 'plumbing',
+    title: 'تسريب مياه أسفل حوض المطبخ وتغيير خلاط ألماني',
+    titleEn: 'Kitchen sink leak and mixer faucet replacement',
+    description: 'يوجد تنقيط مستمر أسفل حلة الحوض في المطبخ يحتاج لشد الوصلات وتغيير المحبس، مع تركيب خلاط جديد متوفر لدينا.',
+    descriptionEn: 'Continuous drip under kitchen sink needs sealing and new mixer installation.',
+    governorate: 'القاهرة',
+    city: 'المعادي • دجلة',
+    locationDetails: 'شارع ٢١٦',
+    urgency: 'normal',
+    status: 'open',
+    createdAt: 'أمس',
+    createdAtEn: 'Yesterday',
+    imagesCount: 1,
+    offersCount: 1,
+    budgetEgp: '200 - 300',
   },
 ];
 
-export const MOCK_OFFERS = [
+export const INITIAL_OFFERS = [
   {
     id: 'offer-1',
     requestId: 'req-101',
@@ -281,8 +259,9 @@ export const MOCK_OFFERS = [
     arrivalTimeAr: 'يمكنني الحضور اليوم خلال ساعتين',
     arrivalTimeEn: 'Can arrive today within 2 hours',
     description: 'عرضي يشمل تسليك حوض الصرف الداخلي ومعالجة ميل الوحدة لمنع التنقيط نهائياً، مع قياس ضغط الفريون وتنظيف الفلاتر وتقديم ضمان ٣٠ يوماً على الإصلاح.',
-    descriptionEn: 'Includes clearing the drain tray, correcting indoor unit pitch to stop leaks permanently, pressure check and filter wash with 30-day warranty.',
+    descriptionEn: 'Includes clearing the drain tray, correcting pitch, pressure test, and 30-day warranty.',
     avatarInitial: 'أ',
+    status: 'pending', // 'pending' | 'accepted' | 'rejected' | 'withdrawn'
   },
   {
     id: 'offer-2',
@@ -299,8 +278,9 @@ export const MOCK_OFFERS = [
     arrivalTimeAr: 'متاح غداً صباحاً من ١٠ ص',
     arrivalTimeEn: 'Available tomorrow from 10 AM',
     description: 'كشف كامل على مخرج الصرف وتنظيف الحوض والمروحة الداخلية وفحص كابستور الكومبريسور الكهربائي.',
-    descriptionEn: 'Complete inspection of drain hose, indoor blower cleaning, and compressor capacitor check.',
+    descriptionEn: 'Full inspection of drain tray and blower coil check.',
     avatarInitial: 'ط',
+    status: 'pending',
   },
   {
     id: 'offer-3',
@@ -317,8 +297,26 @@ export const MOCK_OFFERS = [
     arrivalTimeAr: 'متاح اليوم الساعة ٦ مساءً',
     arrivalTimeEn: 'Available today at 6 PM',
     description: 'صيانة شاملة للوحدتين وغسيل كيميائي للمبخر وتسليك مجرى المياه والتأكد من عزل المواسير.',
-    descriptionEn: 'Comprehensive dual unit service, chemical coil flush, and pipe insulation check.',
+    descriptionEn: 'Comprehensive dual unit service and chemical flush.',
     avatarInitial: 'م',
+    status: 'pending',
+  },
+];
+
+export const INITIAL_BOOKINGS = [
+  {
+    id: 'book-501',
+    requestId: 'req-099',
+    category: 'plumbing',
+    title: 'تأسيس وصلات غسالة أوتوماتيك وسخان حمام',
+    proName: 'ك/ محمود عبد الفتاح',
+    proPhone: '010 **** 4892',
+    scheduledDateAr: 'الخميس القادم • الساعة ٤ عصراً',
+    scheduledDateEn: 'Next Thursday • 4:00 PM',
+    priceEgp: 250,
+    status: 'scheduled', // 'scheduled' | 'in_progress' | 'completed' | 'cancelled'
+    location: 'المعادي • شارع النصر',
+    warrantyAr: 'ضمان ٣٠ يوماً على التأسيس',
   },
 ];
 
@@ -332,7 +330,7 @@ export const MARKETPLACE_CATEGORIES = [
   { id: 'other', nameAr: 'أصناف متنوعة', nameEn: 'Other Items' },
 ];
 
-export const MOCK_LISTINGS = [
+export const INITIAL_LISTINGS = [
   {
     id: 'item-1',
     title: 'غسالة سامسونج إيكوبابل ٨ كجم بحالة ممتازة',
@@ -340,27 +338,23 @@ export const MOCK_LISTINGS = [
     category: 'appliances',
     priceEgp: 7400,
     originalPriceEgp: 11500,
-    condition: 'like_new', // 'new' | 'like_new' | 'good' | 'fair'
+    condition: 'like_new',
     conditionLabelAr: 'استعمال خفيف جداً',
     conditionLabelEn: 'Like New',
     governorate: 'القاهرة',
     location: 'المعادي • دجلة',
-    locationEn: 'Maadi • Degla, Cairo',
     description: 'غسالة ملابس سامسونج ٨ كيلو تكنولوجيا إيكوبابل موفرة للكهرباء والمياه. موتور إنفرتر هادئ جداً. استعمال طبيبة بمفردها لمدة سنة واحدة، معها الكتالوجات وخرطوم المياه الأصلي، والبيع لدواعي السفر.',
-    descriptionEn: 'Samsung 8kg EcoBubble digital inverter washer. Extremely quiet and energy-efficient. Used by a single professional for 1 year. Includes original manuals and hoses. Selling due to relocation.',
     seller: {
-      name: 'د. ياسمين فوزي',
-      nameEn: 'Dr. Yasmine Fawzy',
+      name: 'أحمد محمود (أنت)',
       joinedDate: 'عضو منذ ٢٠٢٤',
-      joinedDateEn: 'Member since 2024',
       phoneObfuscated: '010 **** 4892',
       rating: 4.9,
     },
-    images: ['washer_1', 'washer_2', 'washer_3'],
+    images: ['washer_1', 'washer_2'],
     createdAt: 'منذ ٣ ساعات',
-    createdAtEn: '3 hours ago',
     viewsCount: 142,
-    isFeatured: true,
+    status: 'active', // 'active' | 'sold' | 'removed'
+    isOwner: true,
   },
   {
     id: 'item-2',
@@ -374,22 +368,18 @@ export const MOCK_LISTINGS = [
     conditionLabelEn: 'Excellent Condition',
     governorate: 'القاهرة',
     location: 'التجمع الخامس • غرب الجولف',
-    locationEn: '5th Settlement, New Cairo',
-    description: 'طقم سفرة مستورد خشب زان أحمر أصلي، طاولة ١٨٠×٩٠ سم زجاج سيكوريت مع ٦ كراسي قماش ووتربروف معالج ضد الاتساخ، وبوفيه دريسوار مودرن. المعاينة بالتجمع الخامس بعد التنسيق.',
-    descriptionEn: 'Red beech modern dining table (180x90cm) with tempered glass, 6 waterproof upholstered chairs, and sleek buffet sideboard. Inspection in New Cairo.',
+    description: 'طقم سفرة مستورد خشب زان أحمر أصلي، طاولة ١٨٠×٩٠ سم زجاج سيكوريت مع ٦ كراسي قماش ووتربروف معالج ضد الاتساخ، وبوفيه دريسوار مودرن.',
     seller: {
       name: 'م/ حازم الشريف',
-      nameEn: 'Hazem El-Sherif',
       joinedDate: 'عضو منذ ٢٠٢٥',
-      joinedDateEn: 'Member since 2025',
       phoneObfuscated: '012 **** 9011',
       rating: 4.8,
     },
-    images: ['dining_1', 'dining_2'],
+    images: ['dining_1'],
     createdAt: 'منذ ٥ ساعات',
-    createdAtEn: '5 hours ago',
     viewsCount: 289,
-    isFeatured: true,
+    status: 'active',
+    isOwner: false,
   },
   {
     id: 'item-3',
@@ -403,194 +393,355 @@ export const MOCK_LISTINGS = [
     conditionLabelEn: 'Pristine / Boxed',
     governorate: 'الجيزة',
     location: 'الشيخ زايد • الحي الثامن',
-    locationEn: 'Sheikh Zayed, Giza',
-    description: 'تلفزيون ذكي LG OLED قياس ٥٥ بوصة، ألوان مبهرة وأسود حقيقي، معالج Alpha 9، ريموت ماجيك ذكي، صوت محيطي Dolby Atmos. باقية ٦ شهور في الضمان الرسمي للموزع المعتمد.',
-    descriptionEn: 'LG 55-inch OLED 4K Smart TV with Alpha 9 processor, Magic Remote, Dolby Atmos sound. 6 months remaining on official authorized warranty.',
+    description: 'تلفزيون ذكي LG OLED قياس ٥٥ بوصة، ألوان مبهرة وأسود حقيقي، معالج Alpha 9، ريموت ماجيك ذكي، صوت محيطي Dolby Atmos.',
     seller: {
       name: 'أ/ كريم رمزي',
-      nameEn: 'Karim Ramzy',
       joinedDate: 'عضو منذ ٢٠٢٣',
-      joinedDateEn: 'Member since 2023',
       phoneObfuscated: '011 **** 3320',
       rating: 5.0,
     },
-    images: ['tv_1', 'tv_2'],
+    images: ['tv_1'],
     createdAt: 'اليوم',
-    createdAtEn: 'Today',
     viewsCount: 310,
-    isFeatured: false,
+    status: 'active',
+    isOwner: false,
   },
   {
     id: 'item-4',
     title: 'طقم عدد وأدوات احترافي بوش ألماني دريل وشنيور بطاريتين',
-    titleEn: 'Bosch Professional Cordless Drill & Impact Tool Set (2 Batteries)',
+    titleEn: 'Bosch Professional Cordless Drill Set (2 Batteries)',
     category: 'tools',
     priceEgp: 3200,
     originalPriceEgp: 5400,
     condition: 'good',
     conditionLabelAr: 'استعمال خفيف - مهندس',
-    conditionLabelEn: 'Good - Light DIY Use',
+    conditionLabelEn: 'Good DIY Use',
     governorate: 'القاهرة',
     location: 'مدينة نصر • مكرم عبيد',
-    locationEn: 'Nasr City, Cairo',
-    description: 'طقم احترافي بوش أزرق ١٨ فولت مع بطاريتين ليثيوم وشاحن سريع في شنطة هارد شيل، مناسب لكافة أعمال الحفر والربط في الخرسانة والحديد والخشب.',
-    descriptionEn: 'Bosch Professional Blue 18V cordless drill with 2 lithium batteries, fast charger in hard case. Ideal for masonry and wood fastening.',
+    description: 'طقم احترافي بوش أزرق ١٨ فولت مع بطاريتين ليثيوم وشاحن سريع في شنطة هارد شيل.',
     seller: {
       name: 'م/ هيثم نبيل',
-      nameEn: 'Eng. Haitham Nabil',
       joinedDate: 'عضو منذ ٢٠٢٤',
-      joinedDateEn: 'Member since 2024',
       phoneObfuscated: '015 **** 7762',
       rating: 4.85,
     },
     images: ['tool_1'],
     createdAt: 'أمس',
-    createdAtEn: 'Yesterday',
     viewsCount: 94,
-    isFeatured: false,
-  },
-  {
-    id: 'item-5',
-    title: 'ثلاجة توشيبا إنفرتر ١٦ قدم نوفروست سيلفر',
-    titleEn: 'Toshiba 16 Cu Ft Inverter No-Frost Refrigerator - Silver',
-    category: 'appliances',
-    priceEgp: 11000,
-    originalPriceEgp: 16800,
-    condition: 'good',
-    conditionLabelAr: 'حالة ممتازة جداً',
-    conditionLabelEn: 'Very Good Condition',
-    governorate: 'القاهرة',
-    location: 'مصر الجديدة • ميدان الحجاز',
-    locationEn: 'Heliopolis, Cairo',
-    description: 'ثلاجة توشيبا نوفروست موفرة للطاقة مع فلتر تعقيم بلاتينيوم مانع للروائح، تبريد سريع جداً والأرفف زجاجية بالكامل سليمة بدون أي كسر.',
-    descriptionEn: 'Toshiba No-Frost inverter fridge with deodorizer filter. Fast cooling, pristine glass shelves. Highly reliable.',
-    seller: {
-      name: 'مدام سامية',
-      nameEn: 'Samia Mansour',
-      joinedDate: 'عضو منذ ٢٠٢٥',
-      joinedDateEn: 'Member since 2025',
-      phoneObfuscated: '010 **** 8812',
-      rating: 4.7,
-    },
-    images: ['fridge_1'],
-    createdAt: 'منذ يومين',
-    createdAtEn: '2 days ago',
-    viewsCount: 215,
-    isFeatured: false,
-  },
-  {
-    id: 'item-6',
-    title: 'صالون كلاسيك فاخر مذهب قماش جوبلان بلجيكي',
-    titleEn: 'Luxury Gilded Classical Salon with Belgian Tapestry Fabric',
-    category: 'furniture',
-    priceEgp: 14000,
-    originalPriceEgp: 26000,
-    condition: 'like_new',
-    conditionLabelAr: 'كالجديد لم يستعمل تقريباً',
-    conditionLabelEn: 'Like New',
-    governorate: 'الجيزة',
-    location: 'المهندسين • شارع لبنان',
-    locationEn: 'Mohandessin, Giza',
-    description: 'كنبة ٣ مقاعد + ٤ فوتيه مذهب يدوي خشب زان أصلي مع ترابيزة رخام إسباني أخضر. في غرفة استقبال مغلقة لم تستعمل سوى نادراً.',
-    descriptionEn: '3-seater sofa + 4 gilded armchairs with hand-carved beech wood and Spanish green marble table. Kept in pristine guest parlor.',
-    seller: {
-      name: 'د. فريد عزمي',
-      nameEn: 'Dr. Farid Azmy',
-      joinedDate: 'عضو منذ ٢٠٢٣',
-      joinedDateEn: 'Member since 2023',
-      phoneObfuscated: '012 **** 5543',
-      rating: 4.95,
-    },
-    images: ['salon_1'],
-    createdAt: 'منذ ٣ أيام',
-    createdAtEn: '3 days ago',
-    viewsCount: 180,
-    isFeatured: false,
+    status: 'active',
+    isOwner: false,
   },
 ];
 
-// --- Local Storage Demo Persistence Utilities ---
+export const INITIAL_CONVERSATIONS = [
+  {
+    id: 'conv-1',
+    withUser: 'م/ أحمد الصاوي (فني تكييف)',
+    role: 'professional',
+    lastMessageAr: 'تمام يا فندم، هكون عند حضرتك الساعة ٥ إن شاء الله.',
+    lastMessageEn: 'Noted, I will be at your location at 5 PM.',
+    time: 'منذ ١٠ دقائق',
+    unread: true,
+    messages: [
+      { id: 'm1', sender: 'pro', text: 'السلام عليكم يا فندم، بخصوص طلب صيانة تكييف كاريير في النرجس.', time: '12:30 م' },
+      { id: 'm2', sender: 'me', text: 'وعليكم السلام، هل تقدر تشرفنا اليوم لمعاينة التسريب؟', time: '12:35 م' },
+      { id: 'm3', sender: 'pro', text: 'تمام يا فندم، هكون عند حضرتك الساعة ٥ إن شاء الله ومعايا أجهزة الفحص.', time: '12:40 م' },
+    ],
+  },
+  {
+    id: 'conv-2',
+    withUser: 'أ/ نرمين حسن (مشترية)',
+    role: 'customer',
+    lastMessageAr: 'هل الغسالة لسه متاحة للمعاينة في المعادي؟',
+    lastMessageEn: 'Is the washing machine still available for inspection in Maadi?',
+    time: 'منذ ساعة',
+    unread: false,
+    messages: [
+      { id: 'm4', sender: 'user', text: 'مساء الخير، بخصوص إعلان غسالة سامسونج ٨ كجم.', time: '02:00 م' },
+      { id: 'm5', sender: 'user', text: 'هل الغسالة لسه متاحة للمعاينة في المعادي؟', time: '02:01 م' },
+    ],
+  },
+];
 
-const FAVORITES_KEY = 'qareeb_favorites';
-const REQUESTS_KEY = 'qareeb_user_requests';
-const LISTINGS_KEY = 'qareeb_user_listings';
+// Backward Compatibility Exports for Phase 3
+export const MOCK_SERVICE_REQUESTS = INITIAL_SERVICE_REQUESTS;
+export const MOCK_OFFERS = INITIAL_OFFERS;
+export const MOCK_LISTINGS = INITIAL_LISTINGS;
+export const MOCK_MARKETPLACE_LISTINGS = INITIAL_LISTINGS;
+export const MOCK_BOOKINGS = INITIAL_BOOKINGS;
 
-export function getFavorites() {
+// --- STORAGE KEYS ---
+const REQUESTS_KEY = 'qareeb_requests_v2';
+const OFFERS_KEY = 'qareeb_offers_v2';
+const BOOKINGS_KEY = 'qareeb_bookings_v2';
+const LISTINGS_KEY = 'qareeb_listings_v2';
+const FAVORITES_KEY = 'qareeb_favorites_v2';
+const PRO_PROFILE_KEY = 'qareeb_pro_profile_v2';
+const CONVERSATIONS_KEY = 'qareeb_conversations_v2';
+
+// Safe parse
+function safeGet(key, defaultVal) {
   try {
-    const raw = localStorage.getItem(FAVORITES_KEY);
-    return raw ? JSON.parse(raw) : ['item-1'];
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : defaultVal;
   } catch (e) {
-    return ['item-1'];
+    return defaultVal;
   }
 }
 
-export function toggleFavorite(itemId) {
-  const current = getFavorites();
-  let updated;
-  if (current.includes(itemId)) {
-    updated = current.filter((id) => id !== itemId);
-  } else {
-    updated = [...current, itemId];
-  }
-  localStorage.setItem(FAVORITES_KEY, JSON.stringify(updated));
-  return updated;
+function safeSet(key, val) {
+  try {
+    localStorage.setItem(key, JSON.stringify(val));
+  } catch (e) {}
 }
 
+// --- INITIALIZERS & GETTERS ---
 export function getUserRequests() {
-  try {
-    const raw = localStorage.getItem(REQUESTS_KEY);
-    const stored = raw ? JSON.parse(raw) : [];
-    return [...stored, ...MOCK_SERVICE_REQUESTS];
-  } catch (e) {
-    return MOCK_SERVICE_REQUESTS;
-  }
+  return safeGet(REQUESTS_KEY, INITIAL_SERVICE_REQUESTS);
 }
 
-export function saveUserRequest(requestData) {
-  try {
-    const raw = localStorage.getItem(REQUESTS_KEY);
-    const existing = raw ? JSON.parse(raw) : [];
-    const newReq = {
-      ...requestData,
-      id: `req-${Date.now().toString().slice(-4)}`,
-      createdAt: 'الآن',
-      createdAtEn: 'Just now',
-      status: 'open',
-      offersCount: 0,
-    };
-    const updated = [newReq, ...existing];
-    localStorage.setItem(REQUESTS_KEY, JSON.stringify(updated));
-    return newReq;
-  } catch (e) {
-    return requestData;
+export function getUserOffers(requestId = null) {
+  const all = safeGet(OFFERS_KEY, INITIAL_OFFERS);
+  if (requestId) {
+    return all.filter((o) => o.requestId === requestId);
   }
+  return all;
+}
+
+export function getUserBookings() {
+  return safeGet(BOOKINGS_KEY, INITIAL_BOOKINGS);
 }
 
 export function getUserListings() {
-  try {
-    const raw = localStorage.getItem(LISTINGS_KEY);
-    const stored = raw ? JSON.parse(raw) : [];
-    return [...stored, ...MOCK_LISTINGS];
-  } catch (e) {
-    return MOCK_LISTINGS;
+  return safeGet(LISTINGS_KEY, INITIAL_LISTINGS);
+}
+
+export function getFavorites() {
+  return safeGet(FAVORITES_KEY, ['item-1', 'item-3']);
+}
+
+export function getProProfile() {
+  return safeGet(PRO_PROFILE_KEY, MOCK_PROFESSIONALS[0]);
+}
+
+export function getConversations() {
+  return safeGet(CONVERSATIONS_KEY, INITIAL_CONVERSATIONS);
+}
+
+// --- MUTATORS & WORKFLOW ACTIONS ---
+
+export function toggleFavorite(itemId) {
+  const current = getFavorites();
+  const updated = current.includes(itemId)
+    ? current.filter((id) => id !== itemId)
+    : [...current, itemId];
+  safeSet(FAVORITES_KEY, updated);
+  return updated;
+}
+
+export function saveUserRequest(requestData) {
+  const current = getUserRequests();
+  const newReq = {
+    ...requestData,
+    id: `req-${Date.now().toString().slice(-4)}`,
+    status: 'open',
+    offersCount: 0,
+    createdAt: 'الآن',
+    createdAtEn: 'Just now',
+  };
+  const updated = [newReq, ...current];
+  safeSet(REQUESTS_KEY, updated);
+  return newReq;
+}
+
+export function cancelRequest(requestId) {
+  const current = getUserRequests();
+  const updated = current.map((r) =>
+    r.id === requestId ? { ...r, status: 'cancelled' } : r
+  );
+  safeSet(REQUESTS_KEY, updated);
+  return updated;
+}
+
+export function acceptOffer(requestId, offerId) {
+  // 1. Update offers: mark chosen offer accepted, others rejected
+  const currentOffers = getUserOffers();
+  const chosenOffer = currentOffers.find((o) => o.id === offerId);
+  const updatedOffers = currentOffers.map((o) => {
+    if (o.requestId === requestId) {
+      return o.id === offerId ? { ...o, status: 'accepted' } : { ...o, status: 'rejected' };
+    }
+    return o;
+  });
+  safeSet(OFFERS_KEY, updatedOffers);
+
+  // 2. Update request status to 'provider_selected'
+  const currentRequests = getUserRequests();
+  const targetReq = currentRequests.find((r) => r.id === requestId);
+  const updatedRequests = currentRequests.map((r) =>
+    r.id === requestId ? { ...r, status: 'provider_selected' } : r
+  );
+  safeSet(REQUESTS_KEY, updatedRequests);
+
+  // 3. Create active booking
+  if (chosenOffer && targetReq) {
+    const currentBookings = getUserBookings();
+    const newBooking = {
+      id: `book-${Date.now().toString().slice(-4)}`,
+      requestId,
+      category: targetReq.category,
+      title: targetReq.title,
+      proName: chosenOffer.proName,
+      proPhone: '010 **** 5591',
+      scheduledDateAr: chosenOffer.arrivalTimeAr,
+      scheduledDateEn: chosenOffer.arrivalTimeEn,
+      priceEgp: chosenOffer.proposedPriceEgp,
+      status: 'scheduled',
+      location: targetReq.city || 'التجمع الخامس',
+      warrantyAr: 'ضمان ٣٠ يوماً على الصيانة',
+    };
+    safeSet(BOOKINGS_KEY, [newBooking, ...currentBookings]);
   }
+
+  return { offers: updatedOffers, requests: updatedRequests };
+}
+
+export function cancelBooking(bookingId) {
+  const current = getUserBookings();
+  const updated = current.map((b) =>
+    b.id === bookingId ? { ...b, status: 'cancelled' } : b
+  );
+  safeSet(BOOKINGS_KEY, updated);
+  return updated;
+}
+
+export function completeBooking(bookingId) {
+  const current = getUserBookings();
+  const updated = current.map((b) =>
+    b.id === bookingId ? { ...b, status: 'completed' } : b
+  );
+  safeSet(BOOKINGS_KEY, updated);
+  return updated;
+}
+
+export function submitProOffer({ requestId, proposedPriceEgp, estimatedDurationAr, arrivalTimeAr, description }) {
+  const currentOffers = getUserOffers();
+  const pro = getProProfile();
+  const newOffer = {
+    id: `offer-${Date.now().toString().slice(-4)}`,
+    requestId,
+    proId: pro.id,
+    proName: pro.name,
+    proNameEn: pro.nameEn,
+    proSpecialty: pro.titleAr,
+    rating: pro.rating,
+    reviewsCount: pro.reviewsCount,
+    proposedPriceEgp: Number(proposedPriceEgp),
+    estimatedDurationAr: estimatedDurationAr || 'ساعة واحدة',
+    estimatedDurationEn: '1 hour',
+    arrivalTimeAr: arrivalTimeAr || 'خلال ساعتين',
+    arrivalTimeEn: 'Within 2 hours',
+    description,
+    descriptionEn: description,
+    avatarInitial: pro.avatarInitial || 'أ',
+    status: 'pending',
+  };
+
+  const updatedOffers = [newOffer, ...currentOffers];
+  safeSet(OFFERS_KEY, updatedOffers);
+
+  // Update request offers count and status
+  const currentRequests = getUserRequests();
+  const updatedRequests = currentRequests.map((r) =>
+    r.id === requestId
+      ? { ...r, offersCount: (r.offersCount || 0) + 1, status: 'offers_received' }
+      : r
+  );
+  safeSet(REQUESTS_KEY, updatedRequests);
+
+  return newOffer;
+}
+
+export function withdrawProOffer(offerId) {
+  const current = getUserOffers();
+  const updated = current.map((o) =>
+    o.id === offerId ? { ...o, status: 'withdrawn' } : o
+  );
+  safeSet(OFFERS_KEY, updated);
+  return updated;
 }
 
 export function saveUserListing(listingData) {
-  try {
-    const raw = localStorage.getItem(LISTINGS_KEY);
-    const existing = raw ? JSON.parse(raw) : [];
-    const newListing = {
-      ...listingData,
-      id: `item-${Date.now().toString().slice(-4)}`,
-      createdAt: 'الآن',
-      createdAtEn: 'Just now',
-      viewsCount: 1,
-    };
-    const updated = [newListing, ...existing];
-    localStorage.setItem(LISTINGS_KEY, JSON.stringify(updated));
-    return newListing;
-  } catch (e) {
-    return listingData;
-  }
+  const current = getUserListings();
+  const newListing = {
+    ...listingData,
+    id: `item-${Date.now().toString().slice(-4)}`,
+    createdAt: 'الآن',
+    createdAtEn: 'Just now',
+    viewsCount: 1,
+    status: 'active',
+    isOwner: true,
+  };
+  const updated = [newListing, ...current];
+  safeSet(LISTINGS_KEY, updated);
+  return newListing;
+}
+
+export function updateListing(listingId, updates) {
+  const current = getUserListings();
+  const updated = current.map((item) =>
+    item.id === listingId ? { ...item, ...updates } : item
+  );
+  safeSet(LISTINGS_KEY, updated);
+  return updated;
+}
+
+export function deleteListing(listingId) {
+  const current = getUserListings();
+  const updated = current.filter((item) => item.id !== listingId);
+  safeSet(LISTINGS_KEY, updated);
+  return updated;
+}
+
+export function markListingSold(listingId) {
+  const current = getUserListings();
+  const updated = current.map((item) =>
+    item.id === listingId ? { ...item, status: 'sold' } : item
+  );
+  safeSet(LISTINGS_KEY, updated);
+  return updated;
+}
+
+export function updateProProfile(updates) {
+  const current = getProProfile();
+  const updated = { ...current, ...updates };
+  safeSet(PRO_PROFILE_KEY, updated);
+  return updated;
+}
+
+export function sendDemoMessage(convId, text) {
+  const current = getConversations();
+  const updated = current.map((c) => {
+    if (c.id === convId) {
+      return {
+        ...c,
+        lastMessageAr: text,
+        time: 'الآن',
+        messages: [...c.messages, { id: `m-${Date.now()}`, sender: 'me', text, time: 'الآن' }],
+      };
+    }
+    return c;
+  });
+  safeSet(CONVERSATIONS_KEY, updated);
+  return updated;
+}
+
+export function resetDemoData() {
+  localStorage.removeItem(REQUESTS_KEY);
+  localStorage.removeItem(OFFERS_KEY);
+  localStorage.removeItem(BOOKINGS_KEY);
+  localStorage.removeItem(LISTINGS_KEY);
+  localStorage.removeItem(FAVORITES_KEY);
+  localStorage.removeItem(PRO_PROFILE_KEY);
+  localStorage.removeItem(CONVERSATIONS_KEY);
 }
